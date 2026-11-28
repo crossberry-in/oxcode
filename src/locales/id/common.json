@@ -191,6 +191,46 @@
       "model_placeholder": "Masukkan model Anda (misalnya {{example}})",
       "models_load_failed": "Tidak dapat memuat model dari penyedia ini. Periksa kredensial Anda atau masukkan nama model secara manual.",
       "no_tool_calls": "Model ini terdeteksi memiliki <bold>tidak ada dukungan pemanggilan alat</bold>. Hanya obrolan sederhana + RAG yang akan didukung"
+    },
+    "tools": {
+      "title": "Alat",
+      "page_title": "Alat",
+      "nxmirror_row": "Konektor NxMirror",
+      "all_tools": "Alat & konektor",
+      "connectors": "Konektor",
+      "connectors_description": "Konektor adalah server MCP yang memberi model chat alat tambahan. Pilih alat yang ditawarkan setiap konektor; alat yang mengubah data selalu meminta izin sebelum berjalan.",
+      "nxmirror_description": "Dokumen, skill, paket, dan NxDB dari akun NxMirror Anda",
+      "approvals": "Persetujuan",
+      "status_not_connected": "Tidak terhubung",
+      "status_off": "Mati",
+      "status_tools_other": "{{count}} alat aktif"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Izinkan model chat memakai alat NxMirror: mencari dokumen dan skill, menjelajah paket, dan dengan token akun, bekerja dengan database NxDB Anda.",
+      "enable": "Izinkan chat memakai NxMirror",
+      "enable_description": "Saat aktif, alat yang diaktifkan di bawah ditawarkan ke model di setiap chat.",
+      "api_key": "Kunci API",
+      "api_key_help": "Tempel token akun NxMirror (nxsk_...). Token disimpan di keychain perangkat. Biarkan kosong untuk hanya memakai alat publik (dokumen, skill, dan registri paket).",
+      "get_token": "Dapatkan token di NxMirror LLM Connect",
+      "save_and_connect": "Simpan & hubungkan",
+      "connect_public": "Hubungkan tanpa kunci",
+      "reconnect": "Uji koneksi",
+      "connecting": "Menghubungkan...",
+      "connected_toast_other": "Terhubung - {{count}} alat tersedia",
+      "connect_failed": "Tidak dapat terhubung: {{error}}",
+      "token_format_title": "Format kunci tidak terduga",
+      "token_format_message": "Token NxMirror biasanya diawali nxsk_. Tetap hubungkan dengan kunci ini?",
+      "status_account_other": "Terhubung ke {{server}} dengan akun Anda - {{count}} alat",
+      "status_public_other": "Terhubung ke {{server}} dalam mode publik - {{count}} alat",
+      "last_synced": "Terakhir disinkronkan {{date}}",
+      "read_tools": "Alat baca",
+      "write_tools": "Alat tulis",
+      "allow_write": "Izinkan alat tulis",
+      "allow_write_description": "Menambah, mengubah, dan menghapus data NxDB atau menerbitkan paket. Memerlukan token akses penuh. Setiap panggilan meminta persetujuan Anda terlebih dahulu.",
+      "disconnect": "Putuskan",
+      "disconnect_title": "Putuskan NxMirror?",
+      "disconnect_message": "Kunci API dihapus dari perangkat ini dan model chat tidak bisa lagi memakai alat NxMirror."
     }
   },
   "chat": {
@@ -714,6 +754,10 @@
     },
     "approval": {
       "auto_approved_status": "Disetujui {{tool}} secara otomatis"
+    },
+    "mcp": {
+      "calling": "Memanggil {{tool}} di {{connector}}",
+      "approval_description": "{{connector}} ingin menjalankan {{tool}}, yang dapat mengubah data di akun Anda."
     }
   },
   "top_bar": {
@@ -787,7 +831,9 @@
     "delete_workspace_message": "Apakah Anda yakin ingin menghapus ruang kerja ini? Semua thread akan hilang.",
     "delete_workspace_message_remote": "Apakah Anda yakin ingin menghapus ruang kerja ini? Semua thread akan hilang.\n\nIni tidak akan menghapus ruang kerja di instans jarak jauh Anda.",
     "rename_thread": "Ubah nama Thread",
-    "rename_thread_placeholder": "Masukkan nama thread baru"
+    "rename_thread_placeholder": "Masukkan nama thread baru",
+    "settings": "Pengaturan",
+    "tools": "Alat"
   },
   "hf_import": {
     "title": "Tambahkan model dari Hugging Face",

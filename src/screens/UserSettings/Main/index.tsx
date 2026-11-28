@@ -8,6 +8,8 @@ import {
   FileText,
   FileLock,
   ChartBar,
+  Plugs,
+  Wrench,
   GithubLogo,
   Scroll,
   ShieldCheck,
@@ -24,10 +26,11 @@ import uiStore from '@/store/UIStore';
 import { PATHS } from '@/utils/paths';
 import useHighjackBackButtonPress from '@/hooks/useHighjackBackButtonPress';
 import AwaitableAlert from '@/components/AwaitableAlert';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import useLLMPreference from '@/hooks/useLLMPreference';
 import { startCase } from 'lodash';
+import { allowedConnectorTools, getConnectorState } from '@/utils/MCP/connectors';
 import Workspace from '@/database/models/Workspace';
 import WorkspaceThread from '@/database/models/WorkspaceThread';
 import Document from '@/database/models/Document';
@@ -111,6 +114,16 @@ export function MainView({ goToPage }: MainViewProps) {
   const { llmPreferences, providerToName } = useLLMPreference();
   const scrollViewRef = useRef<ScrollView>(null);
   const [changelogVisible, setChangelogVisible] = useState(false);
+  const [nxmirrorStatus, setNxmirrorStatus] = useState<string | undefined>(undefined);
+  useEffect(() => {
+    getConnectorState('nxmirror')
+      .then(state => {
+        if (!state.lastSyncedAt) return setNxmirrorStatus(t('settings.tools.status_not_connected'));
+        if (!state.enabled) return setNxmirrorStatus(t('settings.tools.status_off'));
+        setNxmirrorStatus(t('settings.tools.status_tools', { count: allowedConnectorTools(state).length }));
+      })
+      .catch(() => { });
+  }, [t]);
   function goBack() {
     navigation.reset({
       index: 0,
@@ -225,6 +238,34 @@ export function MainView({ goToPage }: MainViewProps) {
             <Text style={{ color: '#9F9FA0' }} className="text-sm">
               {t('settings.llm_preference.description')}
             </Text>
+          </View>
+
+          {/* Tools - remote MCP tool connectors (NxMirror) the chat model can use */}
+          <View className="w-full flex flex-col" style={{ gap: 12 }}>
+            <Text style={{ color: '#9F9FA0' }} className="text-sm uppercase">
+              {t('settings.tools.title')}
+            </Text>
+            <View
+              className="flex flex-col"
+              style={{
+                backgroundColor: '#1B1B1E',
+                padding: 14,
+                gap: 12,
+                borderRadius: 8,
+              }}>
+              <SupportItem
+                title={t('settings.tools.nxmirror_row')}
+                icon={<Plugs size={18} color="#FFF" />}
+                onPress={() => goToPage('nxmirror_connector')}
+                value={nxmirrorStatus}
+              />
+              <SupportItem
+                title={t('settings.tools.all_tools')}
+                icon={<Wrench size={18} color="#FFF" />}
+                onPress={() => goToPage('tools')}
+                borderBottom={false}
+              />
+            </View>
           </View>
 
           {/* System-level integrations (Android only for now) - each can be switched off on its own page */}

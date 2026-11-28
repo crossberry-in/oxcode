@@ -191,6 +191,50 @@
       "model_placeholder": "Voer je model in (bijv. {{example}})",
       "models_load_failed": "Kon modellen van deze provider niet laden. Controleer je referenties of voer de modelnaam handmatig in.",
       "no_tool_calls": "Dit model werd gedetecteerd als <bold>geen ondersteuning voor hulpmiddeloproepen</bold>. Alleen eenvoudige chat + RAG zal worden ondersteund"
+    },
+    "tools": {
+      "title": "Tools",
+      "page_title": "Tools",
+      "nxmirror_row": "NxMirror-connector",
+      "all_tools": "Tools en connectors",
+      "connectors": "Connectors",
+      "connectors_description": "Connectors zijn MCP-servers die het chatmodel extra tools geven. Kies welke tools elke connector aanbiedt; tools die gegevens wijzigen vragen altijd eerst toestemming.",
+      "nxmirror_description": "Docs, skills, pakketten en NxDB uit je NxMirror-account",
+      "approvals": "Goedkeuringen",
+      "status_not_connected": "Niet verbonden",
+      "status_off": "Uit",
+      "status_tools_one": "{{count}} tool aan",
+      "status_tools_other": "{{count}} tools aan"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Laat het chatmodel NxMirror-tools gebruiken: docs en skills doorzoeken, pakketten bekijken en met een accounttoken met je NxDB-databases werken.",
+      "enable": "Chat mag NxMirror gebruiken",
+      "enable_description": "Als dit aan staat, worden de hieronder ingeschakelde tools in elke chat aan het model aangeboden.",
+      "api_key": "API-sleutel",
+      "api_key_help": "Plak een NxMirror-accounttoken (nxsk_...). Het wordt in de sleutelhanger van het apparaat bewaard. Laat leeg om alleen de openbare tools te gebruiken (docs, skills en het pakketregister).",
+      "get_token": "Token ophalen via NxMirror LLM Connect",
+      "save_and_connect": "Opslaan en verbinden",
+      "connect_public": "Verbinden zonder sleutel",
+      "reconnect": "Verbinding testen",
+      "connecting": "Verbinden...",
+      "connected_toast_one": "Verbonden - {{count}} tool beschikbaar",
+      "connected_toast_other": "Verbonden - {{count}} tools beschikbaar",
+      "connect_failed": "Kan niet verbinden: {{error}}",
+      "token_format_title": "Onverwacht sleutelformaat",
+      "token_format_message": "NxMirror-tokens beginnen meestal met nxsk_. Toch verbinden met deze sleutel?",
+      "status_account_one": "Verbonden met {{server}} via je account - {{count}} tool",
+      "status_account_other": "Verbonden met {{server}} via je account - {{count}} tools",
+      "status_public_one": "Verbonden met {{server}} in openbare modus - {{count}} tool",
+      "status_public_other": "Verbonden met {{server}} in openbare modus - {{count}} tools",
+      "last_synced": "Laatst gesynchroniseerd {{date}}",
+      "read_tools": "Leestools",
+      "write_tools": "Schrijftools",
+      "allow_write": "Schrijftools toestaan",
+      "allow_write_description": "NxDB-gegevens toevoegen, wijzigen en verwijderen of pakketten publiceren. Vereist een token met volledige toegang. Elke aanroep vraagt eerst om je goedkeuring.",
+      "disconnect": "Verbinding verbreken",
+      "disconnect_title": "NxMirror loskoppelen?",
+      "disconnect_message": "De API-sleutel wordt van dit apparaat verwijderd en het chatmodel kan geen NxMirror-tools meer gebruiken."
     }
   },
   "chat": {
@@ -745,6 +789,10 @@
     },
     "approval": {
       "auto_approved_status": "{{tool}} automatisch goedgekeurd"
+    },
+    "mcp": {
+      "calling": "{{tool}} aanroepen op {{connector}}",
+      "approval_description": "{{connector}} wil {{tool}} uitvoeren, wat gegevens in je account kan wijzigen."
     }
   },
   "top_bar": {
@@ -820,7 +868,9 @@
     "delete_workspace_message": "Weet je zeker dat je deze werkruimte wilt verwijderen? Alle draadje gaat verloren.",
     "delete_workspace_message_remote": "Weet je zeker dat je deze werkruimte wilt verwijderen? Alle draadje gaat verloren.\n\nDit zal de werkruimte in je externe instantie niet verwijderen.",
     "rename_thread": "Draadje hernoemen",
-    "rename_thread_placeholder": "Voer nieuwe draadjenaam in"
+    "rename_thread_placeholder": "Voer nieuwe draadjenaam in",
+    "settings": "Instellingen",
+    "tools": "Tools"
   },
   "hf_import": {
     "title": "Voeg een model van Hugging Face toe",

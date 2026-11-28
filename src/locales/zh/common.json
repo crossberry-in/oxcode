@@ -191,6 +191,46 @@
       "model_placeholder": "输入您的模型（例如 {{example}}）",
       "models_load_failed": "无法从该提供商加载模型。检查您的凭证或手动输入模型名称。",
       "no_tool_calls": "检测到该模型不支持<bold>工具调用</bold>。只支持简单的聊天 + RAG"
+    },
+    "tools": {
+      "title": "工具",
+      "page_title": "工具",
+      "nxmirror_row": "NxMirror 连接器",
+      "all_tools": "工具和连接器",
+      "connectors": "连接器",
+      "connectors_description": "连接器是为聊天模型提供额外工具的 MCP 服务器。选择每个连接器提供哪些工具；会修改数据的工具在运行前总会先征求你的同意。",
+      "nxmirror_description": "来自你的 NxMirror 账号的文档、技能、软件包和 NxDB",
+      "approvals": "审批",
+      "status_not_connected": "未连接",
+      "status_off": "已关闭",
+      "status_tools_other": "已开启 {{count}} 个工具"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "让聊天模型使用 NxMirror 工具：搜索文档和技能、浏览软件包，有账号令牌时还能操作你的 NxDB 数据库。",
+      "enable": "允许聊天使用 NxMirror",
+      "enable_description": "开启后，下方开启的工具会在每次聊天中提供给模型。",
+      "api_key": "API 密钥",
+      "api_key_help": "粘贴 NxMirror 账号令牌 (nxsk_...)。它保存在设备钥匙串中。留空则只使用公开工具（文档、技能和软件包注册表）。",
+      "get_token": "在 NxMirror LLM Connect 获取令牌",
+      "save_and_connect": "保存并连接",
+      "connect_public": "不使用密钥连接",
+      "reconnect": "测试连接",
+      "connecting": "正在连接...",
+      "connected_toast_other": "已连接 - 可用工具 {{count}} 个",
+      "connect_failed": "无法连接：{{error}}",
+      "token_format_title": "密钥格式异常",
+      "token_format_message": "NxMirror 令牌通常以 nxsk_ 开头。仍要使用此密钥连接吗？",
+      "status_account_other": "已通过你的账号连接到 {{server}} - {{count}} 个工具",
+      "status_public_other": "已以公开模式连接到 {{server}} - {{count}} 个工具",
+      "last_synced": "上次同步 {{date}}",
+      "read_tools": "读取工具",
+      "write_tools": "写入工具",
+      "allow_write": "允许写入工具",
+      "allow_write_description": "插入、更新和删除 NxDB 数据或发布软件包。需要完全访问令牌。每次调用前都会先请求你的批准。",
+      "disconnect": "断开连接",
+      "disconnect_title": "断开 NxMirror？",
+      "disconnect_message": "API 密钥将从此设备删除，聊天模型将无法再使用 NxMirror 工具。"
     }
   },
   "chat": {
@@ -714,6 +754,10 @@
     },
     "approval": {
       "auto_approved_status": "自动批准了 {{tool}}"
+    },
+    "mcp": {
+      "calling": "正在 {{connector}} 上调用 {{tool}}",
+      "approval_description": "{{connector}} 想要运行 {{tool}}，这可能会修改你账号中的数据。"
     }
   },
   "top_bar": {
@@ -787,7 +831,9 @@
     "delete_workspace_message": "您确定要删除此工作区吗？所有线程将丢失。",
     "delete_workspace_message_remote": "您确定要删除此工作区吗？所有线程将丢失。\n\n这不会删除您的远程实例中的工作区。",
     "rename_thread": "重命名线程",
-    "rename_thread_placeholder": "输入新的线程名称"
+    "rename_thread_placeholder": "输入新的线程名称",
+    "settings": "设置",
+    "tools": "工具"
   },
   "hf_import": {
     "title": "从 Hugging Face 添加模型",

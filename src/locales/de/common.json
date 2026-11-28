@@ -191,6 +191,50 @@
       "model_placeholder": "Geben Sie Ihr Modell ein (z. B. {{example}})",
       "models_load_failed": "Modelle von diesem Anbieter konnten nicht geladen werden. Überprüfen Sie Ihre Anmeldedaten oder geben Sie den Modellnamen manuell ein.",
       "no_tool_calls": "Es wurde erkannt, dass dieses Modell <bold>keine Toolaufrufe unterstützt</bold>. Nur einfacher Chat + RAG wird unterstützt"
+    },
+    "tools": {
+      "title": "Tools",
+      "page_title": "Tools",
+      "nxmirror_row": "NxMirror-Connector",
+      "all_tools": "Tools & Connectors",
+      "connectors": "Connectors",
+      "connectors_description": "Connectors sind MCP-Server, die dem Chat-Modell zusätzliche Tools geben. Wählen Sie, welche Tools jeder Connector anbietet; Tools, die Daten ändern, fragen immer vorher nach.",
+      "nxmirror_description": "Doku, Skills, Pakete und NxDB aus Ihrem NxMirror-Konto",
+      "approvals": "Freigaben",
+      "status_not_connected": "Nicht verbunden",
+      "status_off": "Aus",
+      "status_tools_one": "{{count}} Tool an",
+      "status_tools_other": "{{count}} Tools an"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Lassen Sie das Chat-Modell NxMirror-Tools nutzen: Doku und Skills durchsuchen, Pakete ansehen und mit einem Konto-Token mit Ihren NxDB-Datenbanken arbeiten.",
+      "enable": "Chat darf NxMirror nutzen",
+      "enable_description": "Wenn aktiviert, werden die unten eingeschalteten Tools dem Modell in jedem Chat angeboten.",
+      "api_key": "API-Schlüssel",
+      "api_key_help": "Fügen Sie ein NxMirror-Konto-Token (nxsk_...) ein. Es wird im Schlüsselbund des Geräts gespeichert. Leer lassen, um nur die öffentlichen Tools zu nutzen (Doku, Skills und Paketregister).",
+      "get_token": "Token bei NxMirror LLM Connect erhalten",
+      "save_and_connect": "Speichern & verbinden",
+      "connect_public": "Ohne Schlüssel verbinden",
+      "reconnect": "Verbindung testen",
+      "connecting": "Verbinde...",
+      "connected_toast_one": "Verbunden - {{count}} Tool verfügbar",
+      "connected_toast_other": "Verbunden - {{count}} Tools verfügbar",
+      "connect_failed": "Verbindung fehlgeschlagen: {{error}}",
+      "token_format_title": "Unerwartetes Schlüsselformat",
+      "token_format_message": "NxMirror-Tokens beginnen normalerweise mit nxsk_. Trotzdem mit diesem Schlüssel verbinden?",
+      "status_account_one": "Mit {{server}} über Ihr Konto verbunden - {{count}} Tool",
+      "status_account_other": "Mit {{server}} über Ihr Konto verbunden - {{count}} Tools",
+      "status_public_one": "Mit {{server}} im öffentlichen Modus verbunden - {{count}} Tool",
+      "status_public_other": "Mit {{server}} im öffentlichen Modus verbunden - {{count}} Tools",
+      "last_synced": "Zuletzt synchronisiert {{date}}",
+      "read_tools": "Lese-Tools",
+      "write_tools": "Schreib-Tools",
+      "allow_write": "Schreib-Tools erlauben",
+      "allow_write_description": "NxDB-Daten einfügen, ändern und löschen oder Pakete veröffentlichen. Erfordert ein Token mit Vollzugriff. Jeder Aufruf fragt vorher nach Ihrer Zustimmung.",
+      "disconnect": "Trennen",
+      "disconnect_title": "NxMirror trennen?",
+      "disconnect_message": "Der API-Schlüssel wird von diesem Gerät entfernt und das Chat-Modell kann keine NxMirror-Tools mehr nutzen."
     }
   },
   "chat": {
@@ -745,6 +789,10 @@
     },
     "approval": {
       "auto_approved_status": "{{tool}} automatisch genehmigt"
+    },
+    "mcp": {
+      "calling": "Rufe {{tool}} bei {{connector}} auf",
+      "approval_description": "{{connector}} möchte {{tool}} ausführen, was Daten in Ihrem Konto ändern kann."
     }
   },
   "top_bar": {
@@ -820,7 +868,9 @@
     "delete_workspace_message": "Sind Sie sicher, dass Sie diesen Workspace löschen möchten? Alle Threads gehen verloren.",
     "delete_workspace_message_remote": "Sind Sie sicher, dass Sie diesen Workspace löschen möchten? Alle Threads gehen verloren.\n\nDies löscht den Workspace in Ihrer Remote-Instanz nicht.",
     "rename_thread": "Thread umbenennen",
-    "rename_thread_placeholder": "Geben Sie einen neuen Thread-Namen ein"
+    "rename_thread_placeholder": "Geben Sie einen neuen Thread-Namen ein",
+    "settings": "Einstellungen",
+    "tools": "Tools"
   },
   "hf_import": {
     "title": "Fügen Sie ein Modell von Hugging Face hinzu",

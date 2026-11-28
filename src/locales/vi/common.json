@@ -191,6 +191,46 @@
       "model_placeholder": "Nhập mô hình của bạn (ví dụ: {{example}})",
       "models_load_failed": "Không thể tải mô hình từ nhà cung cấp này. Kiểm tra thông tin đăng nhập của bạn hoặc nhập tên mô hình theo cách thủ công.",
       "no_tool_calls": "Mô hình này được phát hiện có <bold>không hỗ trợ gọi công cụ</bold>. Chỉ trò chuyện đơn giản + RAG sẽ được hỗ trợ"
+    },
+    "tools": {
+      "title": "Công cụ",
+      "page_title": "Công cụ",
+      "nxmirror_row": "Trình kết nối NxMirror",
+      "all_tools": "Công cụ và trình kết nối",
+      "connectors": "Trình kết nối",
+      "connectors_description": "Trình kết nối là các máy chủ MCP cung cấp thêm công cụ cho mô hình chat. Chọn công cụ mà mỗi trình kết nối cung cấp; công cụ thay đổi dữ liệu luôn hỏi trước khi chạy.",
+      "nxmirror_description": "Tài liệu, skill, gói và NxDB từ tài khoản NxMirror của bạn",
+      "approvals": "Phê duyệt",
+      "status_not_connected": "Chưa kết nối",
+      "status_off": "Tắt",
+      "status_tools_other": "Bật {{count}} công cụ"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Cho phép mô hình chat dùng công cụ NxMirror: tìm tài liệu và skill, duyệt gói, và với token tài khoản, làm việc với cơ sở dữ liệu NxDB của bạn.",
+      "enable": "Cho phép chat dùng NxMirror",
+      "enable_description": "Khi bật, các công cụ được bật bên dưới sẽ được cung cấp cho mô hình trong mọi cuộc chat.",
+      "api_key": "Khóa API",
+      "api_key_help": "Dán token tài khoản NxMirror (nxsk_...). Token được lưu trong keychain của thiết bị. Để trống để chỉ dùng công cụ công khai (tài liệu, skill và kho gói).",
+      "get_token": "Lấy token tại NxMirror LLM Connect",
+      "save_and_connect": "Lưu và kết nối",
+      "connect_public": "Kết nối không cần khóa",
+      "reconnect": "Kiểm tra kết nối",
+      "connecting": "Đang kết nối...",
+      "connected_toast_other": "Đã kết nối - có {{count}} công cụ",
+      "connect_failed": "Không thể kết nối: {{error}}",
+      "token_format_title": "Định dạng khóa không như mong đợi",
+      "token_format_message": "Token NxMirror thường bắt đầu bằng nxsk_. Vẫn kết nối bằng khóa này?",
+      "status_account_other": "Đã kết nối {{server}} bằng tài khoản của bạn - {{count}} công cụ",
+      "status_public_other": "Đã kết nối {{server}} ở chế độ công khai - {{count}} công cụ",
+      "last_synced": "Đồng bộ lần cuối {{date}}",
+      "read_tools": "Công cụ đọc",
+      "write_tools": "Công cụ ghi",
+      "allow_write": "Cho phép công cụ ghi",
+      "allow_write_description": "Thêm, cập nhật và xóa dữ liệu NxDB hoặc xuất bản gói. Cần token toàn quyền. Mỗi lần gọi đều hỏi bạn phê duyệt trước.",
+      "disconnect": "Ngắt kết nối",
+      "disconnect_title": "Ngắt kết nối NxMirror?",
+      "disconnect_message": "Khóa API sẽ bị xóa khỏi thiết bị này và mô hình chat không thể dùng công cụ NxMirror nữa."
     }
   },
   "chat": {
@@ -714,6 +754,10 @@
     },
     "approval": {
       "auto_approved_status": "Đã phê duyệt {{tool}} tự động"
+    },
+    "mcp": {
+      "calling": "Đang gọi {{tool}} trên {{connector}}",
+      "approval_description": "{{connector}} muốn chạy {{tool}}, có thể thay đổi dữ liệu trong tài khoản của bạn."
     }
   },
   "top_bar": {
@@ -787,7 +831,9 @@
     "delete_workspace_message": "Bạn có chắc chắn muốn xóa không gian làm việc này không? Tất cả các luồng sẽ bị mất.",
     "delete_workspace_message_remote": "Bạn có chắc chắn muốn xóa không gian làm việc này không? Tất cả các luồng sẽ bị mất.\n\nĐiều này sẽ không xóa không gian làm việc trong phiên bản từ xa của bạn.",
     "rename_thread": "Đổi tên luồng",
-    "rename_thread_placeholder": "Nhập tên luồng mới"
+    "rename_thread_placeholder": "Nhập tên luồng mới",
+    "settings": "Cài đặt",
+    "tools": "Công cụ"
   },
   "hf_import": {
     "title": "Thêm mô hình từ Hugging Face",
