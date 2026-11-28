@@ -11,6 +11,7 @@ import { truncateMiddle } from "../chat/contextCompaction";
 import { isOnDeviceProvider, toolSupportsProvider } from "./providerGuards";
 import i18n from "@/i18n";
 import { Platform } from "react-native";
+import { getMcpToolManagerTools } from "../MCP/mcpTools";
 
 export { isOnDeviceProvider, isOnDeviceProviderName, toolSupportsProvider } from "./providerGuards";
 
@@ -199,6 +200,20 @@ class ToolsManager {
 
             if (userSettings[tool.id]) enabledTools.push(tool);
         }
+
+        // Tools from connected MCP servers (Settings > Tools), filtered by the connector's own switches.
+        // Function names already taken by a built-in tool are skipped so a call is never ambiguous.
+        try {
+            const taken = new Set(enabledTools.map(tool => tool.definition.function.name));
+            for (const tool of await getMcpToolManagerTools()) {
+                if (onDevice && !toolSupportsProvider(tool, 'native')) continue;
+                if (taken.has(tool.definition.function.name)) continue;
+                taken.add(tool.definition.function.name);
+                enabledTools.push(tool);
+            }
+        } catch (error) {
+            this.log('ToolsManager::getTools: Could not load MCP connector tools', error);
+        }
         return enabledTools;
     }
 
@@ -213,7 +228,8 @@ class ToolsManager {
 
     /** The translated name of the tool behind a function name (eg: an approval request's `skillName`) - falls back to the function name */
     displayNameFor(functionName: string): string {
-        return this.configurableTools.find(tool => tool.definition.function.name === functionName)?.name ?? functionName;
+        const match = (tool: ToolManagerTool) => tool.definition.function.name === functionName;
+        return this.configurableTools.find(match)?.name ?? this._tools?.find(match)?.name ?? functionName;
     }
 
     /** Tools a scheduled job may be given - everything not flagged `hiddenFromScheduledJobs` */

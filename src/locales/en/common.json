@@ -191,6 +191,50 @@
       "model_placeholder": "Enter your model (e.g. {{example}})",
       "models_load_failed": "Could not load models from this provider. Check your credentials or enter the model name manually.",
       "no_tool_calls": "This model was detected to have <bold>no tool calling support</bold>. Only simple chat + RAG will be supported"
+    },
+    "tools": {
+      "title": "Tools",
+      "page_title": "Tools",
+      "nxmirror_row": "NxMirror connector",
+      "all_tools": "Tools & connectors",
+      "connectors": "Connectors",
+      "connectors_description": "Connectors are MCP servers that give the chat model extra tools. Choose which tools each connector offers; tools that change data always ask before they run.",
+      "nxmirror_description": "Docs, skills, packages and NxDB from your NxMirror account",
+      "approvals": "Approvals",
+      "status_not_connected": "Not connected",
+      "status_off": "Off",
+      "status_tools_one": "{{count}} tool on",
+      "status_tools_other": "{{count}} tools on"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Let the chat model use NxMirror tools: search docs and skills, browse packages and, with an account token, work with your NxDB databases.",
+      "enable": "Allow chat to use NxMirror",
+      "enable_description": "When on, the tools switched on below are offered to the model in every chat.",
+      "api_key": "API key",
+      "api_key_help": "Paste an NxMirror account token (nxsk_...). It is stored in the device keychain. Leave it empty to use only the public tools (docs, skills and the package registry).",
+      "get_token": "Get a token from NxMirror LLM Connect",
+      "save_and_connect": "Save & connect",
+      "connect_public": "Connect without a key",
+      "reconnect": "Test connection",
+      "connecting": "Connecting...",
+      "connected_toast_one": "Connected - {{count}} tool available",
+      "connected_toast_other": "Connected - {{count}} tools available",
+      "connect_failed": "Could not connect: {{error}}",
+      "token_format_title": "Unexpected key format",
+      "token_format_message": "NxMirror tokens usually start with nxsk_. Connect with this key anyway?",
+      "status_account_one": "Connected to {{server}} with your account - {{count}} tool",
+      "status_account_other": "Connected to {{server}} with your account - {{count}} tools",
+      "status_public_one": "Connected to {{server}} in public mode - {{count}} tool",
+      "status_public_other": "Connected to {{server}} in public mode - {{count}} tools",
+      "last_synced": "Last synced {{date}}",
+      "read_tools": "Read tools",
+      "write_tools": "Write tools",
+      "allow_write": "Allow write tools",
+      "allow_write_description": "Insert, update and delete NxDB data or publish packages. Needs a full-access token. Every call asks for your approval first.",
+      "disconnect": "Disconnect",
+      "disconnect_title": "Disconnect NxMirror?",
+      "disconnect_message": "The API key is removed from this device and the chat model can no longer use NxMirror tools."
     }
   },
   "chat": {
@@ -745,6 +789,10 @@
     },
     "approval": {
       "auto_approved_status": "Approved {{tool}} automatically"
+    },
+    "mcp": {
+      "calling": "Calling {{tool}} on {{connector}}",
+      "approval_description": "{{connector}} wants to run {{tool}}, which can change data in your account."
     }
   },
   "top_bar": {
@@ -820,7 +868,9 @@
     "delete_workspace_message": "Are you sure you want to delete this workspace? All threads will be lost.",
     "delete_workspace_message_remote": "Are you sure you want to delete this workspace? All threads will be lost.\n\nThis will not delete the workspace in your remote instance.",
     "rename_thread": "Rename Thread",
-    "rename_thread_placeholder": "Enter new thread name"
+    "rename_thread_placeholder": "Enter new thread name",
+    "settings": "Settings",
+    "tools": "Tools"
   },
   "hf_import": {
     "title": "Add a model from Hugging Face",

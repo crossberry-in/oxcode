@@ -4,7 +4,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   DrawerContentScrollView,
 } from '@react-navigation/drawer';
-import { ClockCountdown, Gear, QrCode } from 'phosphor-react-native';
+import { CaretRight, ClockCountdown, Gear, Plugs, QrCode } from 'phosphor-react-native';
 import useUnreadScheduledJobRuns from '@/hooks/useUnreadScheduledJobRuns';
 import WorkspaceItem from './WorkspaceItem';
 import useWorkspaces from '@/hooks/useWorkspaces';
@@ -36,14 +36,15 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
     });
   }
 
-  const goToUserSettings = () => {
+  /** Opens Settings - on its main page, or straight on a sub-page (eg: `tools`) */
+  const goToUserSettings = (page?: 'tools') => {
     uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, {
       path: PATHS.user_settings,
     });
     navigation.reset({
       index: 0,
       // @ts-ignore
-      routes: [{ name: PATHS.user_settings }],
+      routes: [{ name: PATHS.user_settings, params: page ? { page } : undefined }],
     });
   }
 
@@ -92,9 +93,6 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
                   <View style={{ position: 'absolute', top: -2, right: -2, width: 10, height: 10, borderRadius: 5, backgroundColor: '#84CAFF', borderWidth: 2, borderColor: '#1B1B1E' }} />
                 )}
               </TouchableOpacity>
-              <TouchableOpacity activeOpacity={0.6} onPress={goToUserSettings}>
-                <Gear size={30} color='#FFF' />
-              </TouchableOpacity>
             </View>
           </View>
 
@@ -132,13 +130,38 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
           )}
 
           {/* Sticky Bottom Icons */}
-          <View style={{ paddingVertical: 16, height: 80, paddingHorizontal: 8, gap: 16 }} className='flex flex-row justify-between items-center border-t border-[--hex-gray-8]'>
+          <View style={{ paddingTop: 16, paddingBottom: 12, paddingHorizontal: 8, gap: 12 }} className='flex flex-col border-t border-[--hex-gray-8]'>
+          <View style={{ height: 48, gap: 16 }} className='flex flex-row justify-between items-center'>
             <TouchableOpacity activeOpacity={0.8} onPress={openNewWorkspaceModal} className='flex flex-1 flex-row items-center justify-center bg-white/10 rounded-lg py-[11px]'>
               <Text className='text-lg text-white'>{t('drawer.new_workspace')}</Text>
             </TouchableOpacity>
             <TouchableOpacity onPress={goToWorkspaceImportStart} activeOpacity={0.8} style={{ height: '100%', width: 42 }} className='flex items-center justify-center bg-white/10 rounded-lg p-[11px]'>
               <QrCode size={30} color='#FFF' />
             </TouchableOpacity>
+          </View>
+
+          {/* Settings - main page, with a shortcut straight to Tools (NxMirror and other connectors) */}
+          <View style={{ gap: 12 }} className='flex flex-row items-center'>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() => goToUserSettings()}
+              accessibilityLabel={t('drawer.settings')}
+              style={{ gap: 12, paddingVertical: 10, paddingHorizontal: 8 }}
+              className='flex flex-1 flex-row items-center rounded-lg'>
+              <Gear size={26} color='#FFF' />
+              <Text className='text-lg text-white flex-1'>{t('drawer.settings')}</Text>
+              <CaretRight size={18} color='#9F9FA0' />
+            </TouchableOpacity>
+            <TouchableOpacity
+              activeOpacity={0.6}
+              onPress={() => goToUserSettings('tools')}
+              accessibilityLabel={t('drawer.tools')}
+              style={{ gap: 6, paddingVertical: 8, paddingHorizontal: 12 }}
+              className='flex flex-row items-center bg-white/10 rounded-lg'>
+              <Plugs size={20} color='#FFF' />
+              <Text className='text-base text-white'>{t('drawer.tools')}</Text>
+            </TouchableOpacity>
+          </View>
           </View>
         </View>
       </GestureHandlerRootView>

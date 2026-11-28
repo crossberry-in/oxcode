@@ -191,6 +191,50 @@
       "model_placeholder": "Modelinizi girin (örn. {{example}})",
       "models_load_failed": "Bu sağlayıcıdan modeller yüklenemedi. Kimlik bilgilerinizi kontrol edin veya model adını manuel olarak girin.",
       "no_tool_calls": "Bu modelin <bold>araç çağırma desteğinin olmadığı</bold> tespit edildi. Yalnızca basit sohbet + RAG desteklenecektir"
+    },
+    "tools": {
+      "title": "Araçlar",
+      "page_title": "Araçlar",
+      "nxmirror_row": "NxMirror bağlayıcısı",
+      "all_tools": "Araçlar ve bağlayıcılar",
+      "connectors": "Bağlayıcılar",
+      "connectors_description": "Bağlayıcılar, sohbet modeline ek araçlar sağlayan MCP sunucularıdır. Her bağlayıcının hangi araçları sunacağını seçin; veri değiştiren araçlar çalışmadan önce her zaman onay ister.",
+      "nxmirror_description": "NxMirror hesabınızdaki dokümanlar, skill’ler, paketler ve NxDB",
+      "approvals": "Onaylar",
+      "status_not_connected": "Bağlı değil",
+      "status_off": "Kapalı",
+      "status_tools_one": "{{count}} araç açık",
+      "status_tools_other": "{{count}} araç açık"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Sohbet modelinin NxMirror araçlarını kullanmasına izin verin: doküman ve skill arama, paketlere göz atma ve hesap jetonuyla NxDB veritabanlarınızla çalışma.",
+      "enable": "Sohbetin NxMirror kullanmasına izin ver",
+      "enable_description": "Açıkken aşağıda açtığınız araçlar her sohbette modele sunulur.",
+      "api_key": "API anahtarı",
+      "api_key_help": "Bir NxMirror hesap jetonu (nxsk_...) yapıştırın. Cihazın anahtar zincirinde saklanır. Yalnızca herkese açık araçları (dokümanlar, skill’ler ve paket kaydı) kullanmak için boş bırakın.",
+      "get_token": "NxMirror LLM Connect’ten jeton alın",
+      "save_and_connect": "Kaydet ve bağlan",
+      "connect_public": "Anahtarsız bağlan",
+      "reconnect": "Bağlantıyı test et",
+      "connecting": "Bağlanıyor...",
+      "connected_toast_one": "Bağlandı - {{count}} araç kullanılabilir",
+      "connected_toast_other": "Bağlandı - {{count}} araç kullanılabilir",
+      "connect_failed": "Bağlanılamadı: {{error}}",
+      "token_format_title": "Beklenmeyen anahtar biçimi",
+      "token_format_message": "NxMirror jetonları genellikle nxsk_ ile başlar. Yine de bu anahtarla bağlanılsın mı?",
+      "status_account_one": "{{server}} sunucusuna hesabınızla bağlı - {{count}} araç",
+      "status_account_other": "{{server}} sunucusuna hesabınızla bağlı - {{count}} araç",
+      "status_public_one": "{{server}} sunucusuna herkese açık modda bağlı - {{count}} araç",
+      "status_public_other": "{{server}} sunucusuna herkese açık modda bağlı - {{count}} araç",
+      "last_synced": "Son eşitleme {{date}}",
+      "read_tools": "Okuma araçları",
+      "write_tools": "Yazma araçları",
+      "allow_write": "Yazma araçlarına izin ver",
+      "allow_write_description": "NxDB verisi ekleme, güncelleme ve silme ya da paket yayımlama. Tam erişimli jeton gerekir. Her çağrı önce onayınızı ister.",
+      "disconnect": "Bağlantıyı kes",
+      "disconnect_title": "NxMirror bağlantısı kesilsin mi?",
+      "disconnect_message": "API anahtarı bu cihazdan silinir ve sohbet modeli artık NxMirror araçlarını kullanamaz."
     }
   },
   "chat": {
@@ -745,6 +789,10 @@
     },
     "approval": {
       "auto_approved_status": "{{tool}} otomatik olarak onaylandı"
+    },
+    "mcp": {
+      "calling": "{{connector}} üzerinde {{tool}} çağrılıyor",
+      "approval_description": "{{connector}}, hesabınızdaki verileri değiştirebilecek {{tool}} aracını çalıştırmak istiyor."
     }
   },
   "top_bar": {
@@ -820,7 +868,9 @@
     "delete_workspace_message": "Bu çalışma alanını silmek istediğinizden emin misiniz? Tüm iş parçacıkları kaybedilecektir.",
     "delete_workspace_message_remote": "Bu çalışma alanını silmek istediğinizden emin misiniz? Tüm iş parçacıkları kaybedilecektir.\n\nBu, uzak örneğinizde çalışma alanını silmeyecektir.",
     "rename_thread": "İş Parçacığını Yeniden Adlandır",
-    "rename_thread_placeholder": "Yeni iş parçacığı adını girin"
+    "rename_thread_placeholder": "Yeni iş parçacığı adını girin",
+    "settings": "Ayarlar",
+    "tools": "Araçlar"
   },
   "hf_import": {
     "title": "Hugging Face'den bir model ekleyin",

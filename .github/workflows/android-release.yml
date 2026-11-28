@@ -58,19 +58,25 @@ jobs:
           node-version-file: .nvmrc
           cache: yarn
 
-      - name: Set up JDK 17
+      # JDK 21 is only used to run sdkmanager (recent cmdline-tools need it); the build uses JDK 17 (the last one listed = default).
+      - name: Set up JDK
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: |
+            21
+            17
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
+      # The Ubuntu runner ships the Android SDK at $ANDROID_HOME; add the exact NDK / platform / build-tools this project pins.
       - name: Install Android SDK packages
         run: |
-          yes | sdkmanager --licenses > /dev/null || true
-          sdkmanager --install "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1"
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" --install "ndk;${NDK_VERSION}" "platforms;android-36" "build-tools;36.0.0" "cmake;3.22.1" > /dev/null
+          ls "$ANDROID_HOME/ndk"
+          echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
 
       - name: Set up Gradle cache
         uses: gradle/actions/setup-gradle@v4

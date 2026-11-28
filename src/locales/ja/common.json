@@ -191,6 +191,46 @@
       "model_placeholder": "モデルを入力してください（例：{{example}}）",
       "models_load_failed": "このプロバイダーからモデルを読み込めませんでした。認証情報を確認するか、モデル名を手動で入力してください。",
       "no_tool_calls": "このモデルは<bold>ツール呼び出しサポートなし</bold>が検出されました。シンプルなチャット+RAGのみがサポートされます"
+    },
+    "tools": {
+      "title": "ツール",
+      "page_title": "ツール",
+      "nxmirror_row": "NxMirror コネクタ",
+      "all_tools": "ツールとコネクタ",
+      "connectors": "コネクタ",
+      "connectors_description": "コネクタは、チャットモデルに追加のツールを提供する MCP サーバーです。各コネクタが提供するツールを選べます。データを変更するツールは実行前に必ず確認します。",
+      "nxmirror_description": "NxMirror アカウントのドキュメント、スキル、パッケージ、NxDB",
+      "approvals": "承認",
+      "status_not_connected": "未接続",
+      "status_off": "オフ",
+      "status_tools_other": "{{count}} 個のツールがオン"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "チャットモデルが NxMirror のツールを使えるようにします。ドキュメントやスキルの検索、パッケージの閲覧、アカウントトークンがあれば NxDB データベースの操作も可能です。",
+      "enable": "チャットで NxMirror を使用",
+      "enable_description": "オンにすると、下でオンにしたツールがすべてのチャットでモデルに提供されます。",
+      "api_key": "API キー",
+      "api_key_help": "NxMirror のアカウントトークン (nxsk_...) を貼り付けてください。デバイスのキーチェーンに保存されます。空欄の場合は公開ツール (ドキュメント、スキル、パッケージレジストリ) のみ使用します。",
+      "get_token": "NxMirror LLM Connect でトークンを取得",
+      "save_and_connect": "保存して接続",
+      "connect_public": "キーなしで接続",
+      "reconnect": "接続をテスト",
+      "connecting": "接続中...",
+      "connected_toast_other": "接続しました - {{count}} 個のツールが利用可能",
+      "connect_failed": "接続できませんでした: {{error}}",
+      "token_format_title": "想定外のキー形式",
+      "token_format_message": "NxMirror のトークンは通常 nxsk_ で始まります。このキーで接続しますか?",
+      "status_account_other": "アカウントで {{server}} に接続済み - ツール {{count}} 個",
+      "status_public_other": "公開モードで {{server}} に接続済み - ツール {{count}} 個",
+      "last_synced": "最終同期 {{date}}",
+      "read_tools": "読み取りツール",
+      "write_tools": "書き込みツール",
+      "allow_write": "書き込みツールを許可",
+      "allow_write_description": "NxDB データの追加・更新・削除やパッケージの公開を行います。フルアクセストークンが必要です。呼び出しのたびに事前に承認を求めます。",
+      "disconnect": "接続解除",
+      "disconnect_title": "NxMirror の接続を解除しますか?",
+      "disconnect_message": "API キーがこのデバイスから削除され、チャットモデルは NxMirror のツールを使えなくなります。"
     }
   },
   "chat": {
@@ -714,6 +754,10 @@
     },
     "approval": {
       "auto_approved_status": "{{tool}}を自動承認"
+    },
+    "mcp": {
+      "calling": "{{connector}} で {{tool}} を呼び出し中",
+      "approval_description": "{{connector}} が {{tool}} を実行しようとしています。アカウントのデータが変更される可能性があります。"
     }
   },
   "top_bar": {
@@ -787,7 +831,9 @@
     "delete_workspace_message": "このワークスペースを削除してもよろしいですか？すべてのスレッドが失われます。",
     "delete_workspace_message_remote": "このワークスペースを削除してもよろしいですか？すべてのスレッドが失われます。\n\nこれはリモートインスタンスのワークスペースを削除しません。",
     "rename_thread": "スレッドの名前を変更",
-    "rename_thread_placeholder": "新しいスレッド名を入力"
+    "rename_thread_placeholder": "新しいスレッド名を入力",
+    "settings": "設定",
+    "tools": "ツール"
   },
   "hf_import": {
     "title": "Hugging Faceからモデルを追加",

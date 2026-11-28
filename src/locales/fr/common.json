@@ -191,6 +191,54 @@
       "model_placeholder": "Entrez votre modèle (par exemple {{example}})",
       "models_load_failed": "Impossible de charger les modèles de ce fournisseur. Vérifiez vos identifiants ou entrez le nom du modèle manuellement.",
       "no_tool_calls": "Ce modèle a été détecté pour ne pas avoir <bold>de support d'appel d'outils</bold>. Seul le chat simple + RAG sera pris en charge"
+    },
+    "tools": {
+      "title": "Outils",
+      "page_title": "Outils",
+      "nxmirror_row": "Connecteur NxMirror",
+      "all_tools": "Outils et connecteurs",
+      "connectors": "Connecteurs",
+      "connectors_description": "Les connecteurs sont des serveurs MCP qui donnent des outils supplémentaires au modèle du chat. Choisissez les outils proposés par chaque connecteur ; ceux qui modifient des données demandent toujours votre accord.",
+      "nxmirror_description": "Docs, skills, paquets et NxDB de votre compte NxMirror",
+      "approvals": "Approbations",
+      "status_not_connected": "Non connecté",
+      "status_off": "Désactivé",
+      "status_tools_many": "{{count}} outils actifs",
+      "status_tools_one": "{{count}} outil actif",
+      "status_tools_other": "{{count}} outils actifs"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Laissez le modèle du chat utiliser les outils NxMirror : chercher dans les docs et les skills, parcourir les paquets et, avec un jeton de compte, travailler avec vos bases NxDB.",
+      "enable": "Autoriser le chat à utiliser NxMirror",
+      "enable_description": "Une fois activé, les outils activés ci-dessous sont proposés au modèle dans chaque chat.",
+      "api_key": "Clé API",
+      "api_key_help": "Collez un jeton de compte NxMirror (nxsk_...). Il est stocké dans le trousseau de l’appareil. Laissez vide pour n’utiliser que les outils publics (docs, skills et registre de paquets).",
+      "get_token": "Obtenir un jeton sur NxMirror LLM Connect",
+      "save_and_connect": "Enregistrer et connecter",
+      "connect_public": "Se connecter sans clé",
+      "reconnect": "Tester la connexion",
+      "connecting": "Connexion...",
+      "connected_toast_many": "Connecté - {{count}} outils disponibles",
+      "connected_toast_one": "Connecté - {{count}} outil disponible",
+      "connected_toast_other": "Connecté - {{count}} outils disponibles",
+      "connect_failed": "Connexion impossible : {{error}}",
+      "token_format_title": "Format de clé inattendu",
+      "token_format_message": "Les jetons NxMirror commencent généralement par nxsk_. Se connecter quand même avec cette clé ?",
+      "status_account_many": "Connecté à {{server}} avec votre compte - {{count}} outils",
+      "status_account_one": "Connecté à {{server}} avec votre compte - {{count}} outil",
+      "status_account_other": "Connecté à {{server}} avec votre compte - {{count}} outils",
+      "status_public_many": "Connecté à {{server}} en mode public - {{count}} outils",
+      "status_public_one": "Connecté à {{server}} en mode public - {{count}} outil",
+      "status_public_other": "Connecté à {{server}} en mode public - {{count}} outils",
+      "last_synced": "Dernière synchronisation : {{date}}",
+      "read_tools": "Outils de lecture",
+      "write_tools": "Outils d’écriture",
+      "allow_write": "Autoriser les outils d’écriture",
+      "allow_write_description": "Insérer, modifier et supprimer des données NxDB ou publier des paquets. Nécessite un jeton à accès complet. Chaque appel demande d’abord votre accord.",
+      "disconnect": "Déconnecter",
+      "disconnect_title": "Déconnecter NxMirror ?",
+      "disconnect_message": "La clé API est supprimée de cet appareil et le modèle du chat ne peut plus utiliser les outils NxMirror."
     }
   },
   "chat": {
@@ -776,6 +824,10 @@
     },
     "approval": {
       "auto_approved_status": "Approuvé {{tool}} automatiquement"
+    },
+    "mcp": {
+      "calling": "Appel de {{tool}} sur {{connector}}",
+      "approval_description": "{{connector}} veut exécuter {{tool}}, qui peut modifier des données de votre compte."
     }
   },
   "top_bar": {
@@ -853,7 +905,9 @@
     "delete_workspace_message": "Êtes-vous sûr de vouloir supprimer cet espace de travail ? Tous les fils seront perdus.",
     "delete_workspace_message_remote": "Êtes-vous sûr de vouloir supprimer cet espace de travail ? Tous les fils seront perdus.\n\nCela ne supprimera pas l'espace de travail dans votre instance distante.",
     "rename_thread": "Renommer le fil",
-    "rename_thread_placeholder": "Entrez le nouveau nom du fil"
+    "rename_thread_placeholder": "Entrez le nouveau nom du fil",
+    "settings": "Réglages",
+    "tools": "Outils"
   },
   "hf_import": {
     "title": "Ajouter un modèle à partir de Hugging Face",

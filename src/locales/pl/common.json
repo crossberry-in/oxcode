@@ -191,6 +191,58 @@
       "model_placeholder": "Wpisz swój model (np. {{example}})",
       "models_load_failed": "Nie można załadować modeli od tego dostawcy. Sprawdź swoje poświadczenia lub wpisz nazwę modelu ręcznie.",
       "no_tool_calls": "Stwierdzono, że ten model ma <bold>brak obsługi wywołań narzędzi</bold>. Obsługiwane będą tylko prosty czat + RAG"
+    },
+    "tools": {
+      "title": "Narzędzia",
+      "page_title": "Narzędzia",
+      "nxmirror_row": "Konektor NxMirror",
+      "all_tools": "Narzędzia i konektory",
+      "connectors": "Konektory",
+      "connectors_description": "Konektory to serwery MCP, które dają modelowi czatu dodatkowe narzędzia. Wybierz, jakie narzędzia oferuje każdy konektor; narzędzia zmieniające dane zawsze pytają przed uruchomieniem.",
+      "nxmirror_description": "Dokumentacja, skille, pakiety i NxDB z Twojego konta NxMirror",
+      "approvals": "Zatwierdzenia",
+      "status_not_connected": "Nie połączono",
+      "status_off": "Wyłączone",
+      "status_tools_few": "{{count}} narzędzia włączone",
+      "status_tools_many": "{{count}} narzędzi włączonych",
+      "status_tools_one": "{{count}} narzędzie włączone",
+      "status_tools_other": "{{count}} narzędzia włączone"
+    },
+    "nxmirror": {
+      "title": "NxMirror MCP",
+      "description": "Pozwól modelowi czatu korzystać z narzędzi NxMirror: przeszukiwać dokumentację i skille, przeglądać pakiety, a z tokenem konta pracować z bazami NxDB.",
+      "enable": "Zezwól czatowi na NxMirror",
+      "enable_description": "Po włączeniu narzędzia zaznaczone poniżej są oferowane modelowi w każdym czacie.",
+      "api_key": "Klucz API",
+      "api_key_help": "Wklej token konta NxMirror (nxsk_...). Jest przechowywany w pęku kluczy urządzenia. Zostaw puste, aby używać tylko narzędzi publicznych (dokumentacja, skille i rejestr pakietów).",
+      "get_token": "Pobierz token w NxMirror LLM Connect",
+      "save_and_connect": "Zapisz i połącz",
+      "connect_public": "Połącz bez klucza",
+      "reconnect": "Testuj połączenie",
+      "connecting": "Łączenie...",
+      "connected_toast_few": "Połączono - {{count}} narzędzia dostępne",
+      "connected_toast_many": "Połączono - {{count}} narzędzi dostępnych",
+      "connected_toast_one": "Połączono - {{count}} narzędzie dostępne",
+      "connected_toast_other": "Połączono - {{count}} narzędzia dostępne",
+      "connect_failed": "Nie można połączyć: {{error}}",
+      "token_format_title": "Nieoczekiwany format klucza",
+      "token_format_message": "Tokeny NxMirror zwykle zaczynają się od nxsk_. Połączyć mimo to z tym kluczem?",
+      "status_account_few": "Połączono z {{server}} przez Twoje konto - {{count}} narzędzia",
+      "status_account_many": "Połączono z {{server}} przez Twoje konto - {{count}} narzędzi",
+      "status_account_one": "Połączono z {{server}} przez Twoje konto - {{count}} narzędzie",
+      "status_account_other": "Połączono z {{server}} przez Twoje konto - {{count}} narzędzia",
+      "status_public_few": "Połączono z {{server}} w trybie publicznym - {{count}} narzędzia",
+      "status_public_many": "Połączono z {{server}} w trybie publicznym - {{count}} narzędzi",
+      "status_public_one": "Połączono z {{server}} w trybie publicznym - {{count}} narzędzie",
+      "status_public_other": "Połączono z {{server}} w trybie publicznym - {{count}} narzędzia",
+      "last_synced": "Ostatnia synchronizacja {{date}}",
+      "read_tools": "Narzędzia odczytu",
+      "write_tools": "Narzędzia zapisu",
+      "allow_write": "Zezwól na narzędzia zapisu",
+      "allow_write_description": "Dodawanie, zmiana i usuwanie danych NxDB lub publikowanie pakietów. Wymaga tokenu z pełnym dostępem. Każde wywołanie najpierw prosi o Twoją zgodę.",
+      "disconnect": "Rozłącz",
+      "disconnect_title": "Rozłączyć NxMirror?",
+      "disconnect_message": "Klucz API zostanie usunięty z tego urządzenia, a model czatu nie będzie mógł już korzystać z narzędzi NxMirror."
     }
   },
   "chat": {
@@ -807,6 +859,10 @@
     },
     "approval": {
       "auto_approved_status": "Zatwierdzone {{tool}} automatycznie"
+    },
+    "mcp": {
+      "calling": "Wywoływanie {{tool}} w {{connector}}",
+      "approval_description": "{{connector}} chce uruchomić {{tool}}, co może zmienić dane na Twoim koncie."
     }
   },
   "top_bar": {
@@ -886,7 +942,9 @@
     "delete_workspace_message": "Czy na pewno chcesz usunąć ten obszar roboczy? Wszystkie wątki zostaną utracone.",
     "delete_workspace_message_remote": "Czy na pewno chcesz usunąć ten obszar roboczy? Wszystkie wątki zostaną utracone.\n\nTo nie usunie obszaru roboczego w Twojej instancji zdalnej.",
     "rename_thread": "Zmień nazwę wątku",
-    "rename_thread_placeholder": "Wprowadź nową nazwę wątku"
+    "rename_thread_placeholder": "Wprowadź nową nazwę wątku",
+    "settings": "Ustawienia",
+    "tools": "Narzędzia"
   },
   "hf_import": {
     "title": "Dodaj model z Hugging Face",
