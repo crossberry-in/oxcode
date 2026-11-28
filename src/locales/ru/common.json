@@ -206,7 +206,8 @@
       "status_tools_few": "Включено {{count}} инструмента",
       "status_tools_many": "Включено {{count}} инструментов",
       "status_tools_one": "Включён {{count}} инструмент",
-      "status_tools_other": "Включено {{count}} инструмента"
+      "status_tools_other": "Включено {{count}} инструмента",
+      "code_workspace": null
     },
     "nxmirror": {
       "title": "NxMirror MCP",
@@ -243,6 +244,39 @@
       "disconnect": "Отключить",
       "disconnect_title": "Отключить NxMirror?",
       "disconnect_message": "API-ключ будет удалён с этого устройства, и модель чата больше не сможет использовать инструменты NxMirror."
+    },
+    "custom_providers": {
+      "row": null,
+      "title": null,
+      "description": null,
+      "add": null,
+      "new_title": null,
+      "edit_title": null,
+      "in_use": null,
+      "name": null,
+      "id": null,
+      "id_help": null,
+      "id_locked": null,
+      "base_url": null,
+      "api_key": null,
+      "model": null,
+      "model_placeholder": null,
+      "test": null,
+      "test_failed": null,
+      "no_models": null,
+      "save_and_use": null,
+      "saved": null,
+      "now_using": null,
+      "delete_title": null,
+      "delete_body": null,
+      "delete_active_body": null,
+      "errors": {
+        "name_required": null,
+        "id_invalid": null,
+        "id_taken": null,
+        "base_url_invalid": null,
+        "model_required": null
+      }
     }
   },
   "chat": {
@@ -502,6 +536,28 @@
     },
     "status": {
       "recalling_notes": "Вызов примечаний рабочего пространства"
+    },
+    "workspace_card": {
+      "created": null,
+      "edited": null,
+      "overwritten": null,
+      "deleted": null,
+      "open_file": null,
+      "exit_code": null,
+      "timed_out": null,
+      "stopped": null,
+      "show_all_output_few": null,
+      "show_all_output_many": null,
+      "show_all_output_one": null,
+      "show_all_output_other": null,
+      "show_less": null,
+      "git_clone": null,
+      "git_commit": null,
+      "git_push": null,
+      "git_pull": null,
+      "git_init": null,
+      "git_checkout": null,
+      "open_git": null
     }
   },
   "quick_context": {
@@ -699,6 +755,16 @@
         "name": "Календарь",
         "description": "Позвольте ассистенту добавлять события в ваш календарь и читать его содержимое.",
         "note": "События, которые предлагает ассистент, автоматически добавляются в ваш календарь для сохранения. Для доступа к календарю требуется разрешение, которое запрашивается при его включении."
+      },
+      "workspace": {
+        "name": null,
+        "description": null,
+        "note": null
+      },
+      "git": {
+        "name": null,
+        "description": null,
+        "note": null
       }
     },
     "reranker": {
@@ -863,6 +929,89 @@
     "mcp": {
       "calling": "Вызов {{tool}} в {{connector}}",
       "approval_description": "{{connector}} хочет выполнить {{tool}}, что может изменить данные в вашем аккаунте."
+    },
+    "workspace": {
+      "list_files": {
+        "name": null,
+        "description": null
+      },
+      "read_file": {
+        "name": null,
+        "description": null
+      },
+      "search_files": {
+        "name": null,
+        "description": null
+      },
+      "write_file": {
+        "name": null,
+        "description": null
+      },
+      "edit_file": {
+        "name": null,
+        "description": null
+      },
+      "delete_file": {
+        "name": null,
+        "description": null
+      },
+      "run_command": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "listing": null,
+        "reading": null,
+        "searching": null,
+        "running": null
+      },
+      "approval": {
+        "create_file": null,
+        "overwrite_file": null,
+        "edit_file": null,
+        "delete_file": null,
+        "delete_folder": null,
+        "run_command": null
+      }
+    },
+    "git": {
+      "list_repos": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "name": null,
+        "description": null,
+        "clone_progress": null
+      },
+      "diff": {
+        "name": null,
+        "description": null
+      },
+      "log": {
+        "name": null,
+        "description": null
+      },
+      "commit": {
+        "name": null,
+        "description": null
+      },
+      "clone": {
+        "name": null,
+        "description": null
+      },
+      "push": {
+        "name": null,
+        "description": null
+      },
+      "approval": {
+        "commit_few": null,
+        "commit_many": null,
+        "commit_one": null,
+        "commit_other": null,
+        "clone": null,
+        "push": null
+      }
     }
   },
   "top_bar": {
@@ -887,7 +1036,9 @@
       "connect": "Подключиться",
       "connecting": "Подключение...",
       "connect_failed": "Не удалось загрузить модели из {{provider}}. Проверьте информацию выше, или введите название модели, чтобы использовать её.",
-      "model": "Модель"
+      "model": "Модель",
+      "add_custom_provider": null,
+      "add_custom_provider_hint": null
     },
     "dev_shortcut_hint_few": "Нажмите ещё {{count}} раза, чтобы открыть инструменты разработчика",
     "dev_shortcut_hint_many": "Нажмите ещё {{count}} раз, чтобы открыть инструменты разработчика",
@@ -944,7 +1095,8 @@
     "rename_thread": "Переименовать поток",
     "rename_thread_placeholder": "Введите новое имя потока",
     "settings": "Настройки",
-    "tools": "Инструменты"
+    "tools": "Инструменты",
+    "code": null
   },
   "hf_import": {
     "title": "Добавить модель с Hugging Face",
@@ -1128,12 +1280,14 @@
       "localai": "Запускайте LLM локально на вашей машине.",
       "lemonade": "Запускайте LLM на оборудовании AMD с сервером Lemonade.",
       "llmman": "Запускайте LLM локально, используя llmman.",
-      "generic_openai": "Подключитесь к любому сервису, совместимому с OpenAi, через пользовательскую конфигурацию"
+      "generic_openai": "Подключитесь к любому сервису, совместимому с OpenAi, через пользовательскую конфигурацию",
+      "custom": null
     },
     "experimental": "Экспериментально",
     "sections": {
       "local": "Локальные поставщики",
-      "cloud": "Облачные поставщики"
+      "cloud": "Облачные поставщики",
+      "custom": null
     },
     "validation": {
       "unknown_provider": "Неизвестный поставщик.",
@@ -1594,5 +1748,171 @@
   },
   "deep_links": {
     "finish_onboarding": "Завершите настройку OxCode перед открытием ссылок на него"
+  },
+  "code": {
+    "title": null,
+    "tabs": {
+      "files": null,
+      "terminal": null,
+      "git": null,
+      "actions": null
+    },
+    "block": {
+      "plain": null,
+      "copy_label": null
+    },
+    "diff": {
+      "binary": null,
+      "no_changes": null,
+      "more_lines_few": null,
+      "more_lines_many": null,
+      "more_lines_one": null,
+      "more_lines_other": null,
+      "truncated": null
+    },
+    "files": {
+      "empty_title": null,
+      "empty_body": null,
+      "new_file": null,
+      "file_name_placeholder": null,
+      "folder_name_placeholder": null,
+      "footer": null,
+      "editing": null,
+      "review": null,
+      "review_changes": null,
+      "saved": null,
+      "binary_file": null,
+      "too_large_to_edit": null,
+      "lines_few": null,
+      "lines_many": null,
+      "lines_one": null,
+      "lines_other": null,
+      "delete_title": null,
+      "delete_file_body": null,
+      "delete_folder_body": null
+    },
+    "terminal": {
+      "welcome": null,
+      "placeholder": null,
+      "run": null,
+      "running": null,
+      "previous_command": null,
+      "exit_code": null,
+      "timed_out": null,
+      "unsupported_title": null,
+      "unsupported_body": null
+    },
+    "git": {
+      "repositories": null,
+      "clone": null,
+      "new_repo": null,
+      "new_repo_label": null,
+      "new_repo_help": null,
+      "no_repos_title": null,
+      "no_repos_body": null,
+      "failed": null,
+      "clean": null,
+      "changes_few": null,
+      "changes_many": null,
+      "changes_one": null,
+      "changes_other": null,
+      "staged_changes_few": null,
+      "staged_changes_many": null,
+      "staged_changes_one": null,
+      "staged_changes_other": null,
+      "stage": null,
+      "unstage": null,
+      "stage_all": null,
+      "unstage_all": null,
+      "long_press_hint": null,
+      "discard": null,
+      "discard_title": null,
+      "discard_body": null,
+      "change_added": null,
+      "change_modified": null,
+      "change_deleted": null,
+      "change_untracked": null,
+      "commit_placeholder": null,
+      "commit_staged_few": null,
+      "commit_staged_many": null,
+      "commit_staged_one": null,
+      "commit_staged_other": null,
+      "commit_all_few": null,
+      "commit_all_many": null,
+      "commit_all_one": null,
+      "commit_all_other": null,
+      "committed_few": null,
+      "committed_many": null,
+      "committed_one": null,
+      "committed_other": null,
+      "history": null,
+      "no_commits": null,
+      "branches": null,
+      "new_branch_placeholder": null,
+      "switched": null,
+      "detached": null,
+      "remote": null,
+      "no_remote": null,
+      "pull": null,
+      "pulled": null,
+      "push": null,
+      "pushed": null,
+      "clone_title": null,
+      "clone_url": null,
+      "clone_folder": null,
+      "clone_branch": null,
+      "clone_branch_placeholder": null,
+      "clone_help": null,
+      "clone_starting": null,
+      "cloned": null,
+      "settings_title": null,
+      "settings_saved": null,
+      "token_section": null,
+      "token_label": null,
+      "token_saved_placeholder": null,
+      "token_help": null,
+      "token_remove": null,
+      "token_removed": null,
+      "author_section": null,
+      "author_name": null,
+      "author_email": null,
+      "engine_note": null
+    },
+    "actions": {
+      "no_repo_title": null,
+      "no_repo_body": null,
+      "open_repo": null,
+      "invalid_repo": null,
+      "failed": null,
+      "open_github": null,
+      "workflows_few": null,
+      "workflows_many": null,
+      "workflows_one": null,
+      "workflows_other": null,
+      "no_workflows": null,
+      "dispatch_hint": null,
+      "run": null,
+      "dispatch_title": null,
+      "dispatch_body": null,
+      "dispatched": null,
+      "recent_runs": null,
+      "no_runs": null,
+      "run_meta": null,
+      "outcome_success": null,
+      "outcome_failure": null,
+      "outcome_running": null,
+      "outcome_queued": null,
+      "outcome_cancelled": null,
+      "outcome_skipped": null,
+      "cancel_run": null,
+      "cancel_requested": null,
+      "rerun": null,
+      "rerun_failed": null,
+      "rerun_requested": null,
+      "logs": null,
+      "jobs": null,
+      "artifacts": null,
+      "artifact_expired": null
+    }
   }
 }

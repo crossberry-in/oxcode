@@ -204,7 +204,8 @@
       "status_not_connected": "Nicht verbunden",
       "status_off": "Aus",
       "status_tools_one": "{{count}} Tool an",
-      "status_tools_other": "{{count}} Tools an"
+      "status_tools_other": "{{count}} Tools an",
+      "code_workspace": null
     },
     "nxmirror": {
       "title": "NxMirror MCP",
@@ -235,6 +236,39 @@
       "disconnect": "Trennen",
       "disconnect_title": "NxMirror trennen?",
       "disconnect_message": "Der API-Schlüssel wird von diesem Gerät entfernt und das Chat-Modell kann keine NxMirror-Tools mehr nutzen."
+    },
+    "custom_providers": {
+      "row": null,
+      "title": null,
+      "description": null,
+      "add": null,
+      "new_title": null,
+      "edit_title": null,
+      "in_use": null,
+      "name": null,
+      "id": null,
+      "id_help": null,
+      "id_locked": null,
+      "base_url": null,
+      "api_key": null,
+      "model": null,
+      "model_placeholder": null,
+      "test": null,
+      "test_failed": null,
+      "no_models": null,
+      "save_and_use": null,
+      "saved": null,
+      "now_using": null,
+      "delete_title": null,
+      "delete_body": null,
+      "delete_active_body": null,
+      "errors": {
+        "name_required": null,
+        "id_invalid": null,
+        "id_taken": null,
+        "base_url_invalid": null,
+        "model_required": null
+      }
     }
   },
   "chat": {
@@ -468,6 +502,26 @@
     },
     "status": {
       "recalling_notes": "Workspace-Notizen abrufen"
+    },
+    "workspace_card": {
+      "created": null,
+      "edited": null,
+      "overwritten": null,
+      "deleted": null,
+      "open_file": null,
+      "exit_code": null,
+      "timed_out": null,
+      "stopped": null,
+      "show_all_output_one": null,
+      "show_all_output_other": null,
+      "show_less": null,
+      "git_clone": null,
+      "git_commit": null,
+      "git_push": null,
+      "git_pull": null,
+      "git_init": null,
+      "git_checkout": null,
+      "open_git": null
     }
   },
   "quick_context": {
@@ -649,6 +703,16 @@
         "name": "Kalender",
         "description": "Lassen Sie den Assistenten Termine in Ihren Kalender eintragen und den Inhalt lesen.",
         "note": "Ereignisse, die der Assistent erstellt, werden automatisch in Ihrer Kalender-App gespeichert. Um Ereignisse zu speichern, benötigen Sie Zugriff auf Ihren Kalender, der beim Start abgefragt wird."
+      },
+      "workspace": {
+        "name": null,
+        "description": null,
+        "note": null
+      },
+      "git": {
+        "name": null,
+        "description": null,
+        "note": null
       }
     },
     "reranker": {
@@ -793,6 +857,87 @@
     "mcp": {
       "calling": "Rufe {{tool}} bei {{connector}} auf",
       "approval_description": "{{connector}} möchte {{tool}} ausführen, was Daten in Ihrem Konto ändern kann."
+    },
+    "workspace": {
+      "list_files": {
+        "name": null,
+        "description": null
+      },
+      "read_file": {
+        "name": null,
+        "description": null
+      },
+      "search_files": {
+        "name": null,
+        "description": null
+      },
+      "write_file": {
+        "name": null,
+        "description": null
+      },
+      "edit_file": {
+        "name": null,
+        "description": null
+      },
+      "delete_file": {
+        "name": null,
+        "description": null
+      },
+      "run_command": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "listing": null,
+        "reading": null,
+        "searching": null,
+        "running": null
+      },
+      "approval": {
+        "create_file": null,
+        "overwrite_file": null,
+        "edit_file": null,
+        "delete_file": null,
+        "delete_folder": null,
+        "run_command": null
+      }
+    },
+    "git": {
+      "list_repos": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "name": null,
+        "description": null,
+        "clone_progress": null
+      },
+      "diff": {
+        "name": null,
+        "description": null
+      },
+      "log": {
+        "name": null,
+        "description": null
+      },
+      "commit": {
+        "name": null,
+        "description": null
+      },
+      "clone": {
+        "name": null,
+        "description": null
+      },
+      "push": {
+        "name": null,
+        "description": null
+      },
+      "approval": {
+        "commit_one": null,
+        "commit_other": null,
+        "clone": null,
+        "push": null
+      }
     }
   },
   "top_bar": {
@@ -817,7 +962,9 @@
       "connect": "Verbinden",
       "connecting": "Verbinde...",
       "connect_failed": "Fehler beim Laden der Modelle von {{provider}}. Bitte überprüfen Sie die Details oben oder geben Sie einen Modellnamen ein, um es trotzdem zu verwenden.",
-      "model": "Modell"
+      "model": "Modell",
+      "add_custom_provider": null,
+      "add_custom_provider_hint": null
     },
     "dev_shortcut_hint_one": "Drücken Sie {{count}} Mal mehr, um Entwicklertools zu öffnen",
     "dev_shortcut_hint_other": "Drücken Sie {{count}} Mal mehr, um Entwicklertools zu öffnen",
@@ -870,7 +1017,8 @@
     "rename_thread": "Thread umbenennen",
     "rename_thread_placeholder": "Geben Sie einen neuen Thread-Namen ein",
     "settings": "Einstellungen",
-    "tools": "Tools"
+    "tools": "Tools",
+    "code": null
   },
   "hf_import": {
     "title": "Fügen Sie ein Modell von Hugging Face hinzu",
@@ -1038,12 +1186,14 @@
       "localai": "Führen Sie LLMs lokal auf Ihrem eigenen Computer aus.",
       "lemonade": "Führen Sie LLMs auf AMD-Hardware mit Lemonade Server aus.",
       "llmman": "Führen Sie LLMs lokal mit llmman aus.",
-      "generic_openai": "Verbinden Sie sich mit jedem OpenAI-kompatiblen Service über eine benutzerdefinierte Konfiguration"
+      "generic_openai": "Verbinden Sie sich mit jedem OpenAI-kompatiblen Service über eine benutzerdefinierte Konfiguration",
+      "custom": null
     },
     "experimental": "Experimentell",
     "sections": {
       "local": "Lokale Anbieter",
-      "cloud": "Cloud-Anbieter"
+      "cloud": "Cloud-Anbieter",
+      "custom": null
     },
     "validation": {
       "unknown_provider": "Unbekannter Anbieter.",
@@ -1494,5 +1644,155 @@
   },
   "deep_links": {
     "finish_onboarding": "Beenden Sie die Einrichtung von OxCode, bevor Sie Links öffnen"
+  },
+  "code": {
+    "title": null,
+    "tabs": {
+      "files": null,
+      "terminal": null,
+      "git": null,
+      "actions": null
+    },
+    "block": {
+      "plain": null,
+      "copy_label": null
+    },
+    "diff": {
+      "binary": null,
+      "no_changes": null,
+      "more_lines_one": null,
+      "more_lines_other": null,
+      "truncated": null
+    },
+    "files": {
+      "empty_title": null,
+      "empty_body": null,
+      "new_file": null,
+      "file_name_placeholder": null,
+      "folder_name_placeholder": null,
+      "footer": null,
+      "editing": null,
+      "review": null,
+      "review_changes": null,
+      "saved": null,
+      "binary_file": null,
+      "too_large_to_edit": null,
+      "lines_one": null,
+      "lines_other": null,
+      "delete_title": null,
+      "delete_file_body": null,
+      "delete_folder_body": null
+    },
+    "terminal": {
+      "welcome": null,
+      "placeholder": null,
+      "run": null,
+      "running": null,
+      "previous_command": null,
+      "exit_code": null,
+      "timed_out": null,
+      "unsupported_title": null,
+      "unsupported_body": null
+    },
+    "git": {
+      "repositories": null,
+      "clone": null,
+      "new_repo": null,
+      "new_repo_label": null,
+      "new_repo_help": null,
+      "no_repos_title": null,
+      "no_repos_body": null,
+      "failed": null,
+      "clean": null,
+      "changes_one": null,
+      "changes_other": null,
+      "staged_changes_one": null,
+      "staged_changes_other": null,
+      "stage": null,
+      "unstage": null,
+      "stage_all": null,
+      "unstage_all": null,
+      "long_press_hint": null,
+      "discard": null,
+      "discard_title": null,
+      "discard_body": null,
+      "change_added": null,
+      "change_modified": null,
+      "change_deleted": null,
+      "change_untracked": null,
+      "commit_placeholder": null,
+      "commit_staged_one": null,
+      "commit_staged_other": null,
+      "commit_all_one": null,
+      "commit_all_other": null,
+      "committed_one": null,
+      "committed_other": null,
+      "history": null,
+      "no_commits": null,
+      "branches": null,
+      "new_branch_placeholder": null,
+      "switched": null,
+      "detached": null,
+      "remote": null,
+      "no_remote": null,
+      "pull": null,
+      "pulled": null,
+      "push": null,
+      "pushed": null,
+      "clone_title": null,
+      "clone_url": null,
+      "clone_folder": null,
+      "clone_branch": null,
+      "clone_branch_placeholder": null,
+      "clone_help": null,
+      "clone_starting": null,
+      "cloned": null,
+      "settings_title": null,
+      "settings_saved": null,
+      "token_section": null,
+      "token_label": null,
+      "token_saved_placeholder": null,
+      "token_help": null,
+      "token_remove": null,
+      "token_removed": null,
+      "author_section": null,
+      "author_name": null,
+      "author_email": null,
+      "engine_note": null
+    },
+    "actions": {
+      "no_repo_title": null,
+      "no_repo_body": null,
+      "open_repo": null,
+      "invalid_repo": null,
+      "failed": null,
+      "open_github": null,
+      "workflows_one": null,
+      "workflows_other": null,
+      "no_workflows": null,
+      "dispatch_hint": null,
+      "run": null,
+      "dispatch_title": null,
+      "dispatch_body": null,
+      "dispatched": null,
+      "recent_runs": null,
+      "no_runs": null,
+      "run_meta": null,
+      "outcome_success": null,
+      "outcome_failure": null,
+      "outcome_running": null,
+      "outcome_queued": null,
+      "outcome_cancelled": null,
+      "outcome_skipped": null,
+      "cancel_run": null,
+      "cancel_requested": null,
+      "rerun": null,
+      "rerun_failed": null,
+      "rerun_requested": null,
+      "logs": null,
+      "jobs": null,
+      "artifacts": null,
+      "artifact_expired": null
+    }
   }
 }

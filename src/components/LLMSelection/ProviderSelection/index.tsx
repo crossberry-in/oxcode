@@ -9,6 +9,7 @@ import { useState, useRef, useCallback, useMemo } from 'react';
 import { ISelection } from '@/screens/Onboarding/ModelSelection';
 import { X, MagnifyingGlass, CaretDown, Circle, CheckCircle } from 'phosphor-react-native';
 import { AVAILABLE_LLM_PROVIDERS, groupProvidersForPicker } from '@/utils/llmproviders';
+import useAllProviders from '@/hooks/useAllProviders';
 import {
   BottomSheetModal,
   BottomSheetBackdrop,
@@ -34,12 +35,13 @@ export default function ProviderSelection({
   const [searchQuery, setSearchQuery] = useState('');
   const searchInputRef = useRef(null);
   const bottomSheetRef = useRef<BottomSheetModal>(null);
+  const allProviders = useAllProviders();
 
   // Providers matching the search, grouped into "Local Providers" / "Cloud Providers" sections.
   const providerSections = useMemo(
     () =>
       groupProvidersForPicker(
-        AVAILABLE_LLM_PROVIDERS.filter(
+        allProviders.filter(
           provider =>
             !excludeProviders.includes(provider.value) &&
             (provider.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -48,11 +50,11 @@ export default function ProviderSelection({
                 .includes(searchQuery.toLowerCase())),
         ),
       ),
-    [searchQuery, excludeProviders, t],
+    [searchQuery, excludeProviders, t, allProviders],
   );
   const hasResults = providerSections.length > 0;
   const selectedProviderObject =
-    AVAILABLE_LLM_PROVIDERS.find(p => p.value === selection.provider) ??
+    allProviders.find(p => p.value === selection.provider) ??
     AVAILABLE_LLM_PROVIDERS[0];
 
 

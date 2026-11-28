@@ -12,6 +12,8 @@ export type StorageKeys =
   'llmPreference' |
   'tools' |
   'mcp_connectors' |
+  'git_author' |
+  'custom_providers' |
   'current_anythingllm_external_connection' |
   'anythingllm_external_connections' |
   'hf_imported_models' |
@@ -64,6 +66,8 @@ export class UIStore {
     'llmPreference',
     'tools',
     'mcp_connectors',
+    'git_author',
+    'custom_providers',
     'current_anythingllm_external_connection',
     'anythingllm_external_connections',
     'hf_imported_models',

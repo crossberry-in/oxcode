@@ -9,6 +9,7 @@ import ActionsContainer from "./Actions";
 import FileDownloadCards from "./FileDownloadCard";
 import ScheduledJobCreatedCards from "./ScheduledJobCreatedCard";
 import ReminderCards from "./ReminderCard";
+import WorkspaceCards from "./WorkspaceCards";
 import { CalendarEventCards, EmailDraftCards, TextDraftCards } from "./DraftCards";
 import TextResponseContainer from "./TextResponse";
 import ToolApprovalRequest from "./ToolApprovalRequest";
@@ -46,6 +47,7 @@ export default memo(function AssistantMessage({ chat }: { chat: DynamicChatMessa
             ) : (
                 <TextResponseContainer uuid={chat.uuid} textResponse={response?.textResponse} metrics={response?.metrics} onLongPress={handleLongPress} />
             )}
+            <WorkspaceCards actions={response?.actions} isLoading={chat.isLoading} />
             <FileDownloadCards actions={response?.actions} isLoading={chat.isLoading} />
             <ScheduledJobCreatedCards actions={response?.actions} isLoading={chat.isLoading} />
             <ReminderCards actions={response?.actions} isLoading={chat.isLoading} />

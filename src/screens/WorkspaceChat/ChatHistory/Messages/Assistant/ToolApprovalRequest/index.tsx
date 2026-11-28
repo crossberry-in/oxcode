@@ -6,6 +6,8 @@ import { type IToolApprovalActivity } from "@/database/models/WorkspaceChat";
 import ToolApproval from "@/utils/ToolsManager/toolApproval";
 import ToolsManager from "@/utils/ToolsManager";
 import { useTranslation } from "react-i18next";
+import { CODE_COLORS, DiffStat, DiffView, MONO_FONT } from "@/components/Code";
+import { type FileDiff } from "@/utils/diff";
 
 /**
  * Native port of the desktop `ToolApprovalRequest` card
@@ -57,7 +59,9 @@ function ToolApprovalCard({ node }: { node: IToolApprovalActivity }) {
     const [alwaysApprove, setAlwaysApprove] = useState(false);
     // Guard against a double tap landing before the settled snapshot arrives.
     const [responded, setResponded] = useState(false);
-    const hasPayload = !!node.payload && Object.keys(node.payload).length > 0;
+    // Workspace tools send a diff (file changes) or a command (shell) - shown up front, not behind "details"
+    const preview = previewOf(node.payload);
+    const hasPayload = !preview && !!node.payload && Object.keys(node.payload).length > 0;
     const toolName = ToolsManager.displayNameFor(node.skillName);
 
     const respond = (approved: boolean) => {
@@ -81,6 +85,25 @@ function ToolApprovalCard({ node }: { node: IToolApprovalActivity }) {
 
             {!!node.description && (
                 <Text style={{ color: COLORS.muted, lineHeight: 20 }} className="text-sm">{node.description}</Text>
+            )}
+
+            {preview?.kind === 'diff' && (
+                <View style={{ gap: 6 }}>
+                    <View className="flex flex-row items-center justify-between" style={{ gap: 8 }}>
+                        <Text numberOfLines={1} style={{ color: COLORS.payloadText, fontFamily: MONO_FONT, fontSize: 12, flex: 1 }}>{preview.path}</Text>
+                        <DiffStat additions={preview.diff.additions} deletions={preview.diff.deletions} />
+                    </View>
+                    <DiffView diff={preview.diff} maxHeight={320} />
+                </View>
+            )}
+
+            {preview?.kind === 'command' && (
+                <View style={{ backgroundColor: CODE_COLORS.background, borderRadius: 8, padding: 10, gap: 4 }}>
+                    <Text style={{ color: CODE_COLORS.muted, fontFamily: MONO_FONT, fontSize: 11 }}>{preview.cwd}</Text>
+                    <Text selectable style={{ color: CODE_COLORS.addText, fontFamily: MONO_FONT, fontSize: 13, lineHeight: 19 }}>
+                        <Text style={{ color: CODE_COLORS.accent }}>$ </Text>{preview.command}
+                    </Text>
+                </View>
             )}
 
             {hasPayload && (
@@ -199,6 +222,18 @@ function TimeoutBar({ timeoutMs, startedAt }: { timeoutMs: number; startedAt?: n
             />
         </View>
     );
+}
+
+type ApprovalPreview =
+    | { kind: 'diff'; path: string; diff: FileDiff }
+    | { kind: 'command'; command: string; cwd: string };
+
+function previewOf(payload: IToolApprovalActivity['payload']): ApprovalPreview | null {
+    if (!payload || typeof payload !== 'object') return null;
+    const value = payload as Record<string, any>;
+    if (value.diff && Array.isArray(value.diff.hunks)) return { kind: 'diff', path: String(value.path ?? ''), diff: value.diff as FileDiff };
+    if (typeof value.command === 'string') return { kind: 'command', command: value.command, cwd: String(value.cwd ?? '.') };
+    return null;
 }
 
 function formatPayload(payload: IToolApprovalActivity['payload']): string {

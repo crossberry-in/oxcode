@@ -5,6 +5,7 @@ import { Q, Model } from '@nozbe/watermelondb';
 import { generateUUID } from '@/utils/constants';
 import { DynamicChatMessage } from '@/screens/WorkspaceChat/ChatHistory';
 import { ICompleteResponse } from '@/utils/AiProviders/baseOpenAILikeProvider';
+import { type DiffHunk } from '@/utils/diff';
 
 export type IDocumentCitation = {
   type: 'document';
@@ -237,6 +238,55 @@ export type IReminderAction = {
   }
 }
 
+/**
+ * A file the coding agent created, changed or deleted in the workspace (see the workspace tools).
+ * Rendered as a card with a green / red line diff. Hunks are capped (see `createFileDiff`) so
+ * a big rewrite cannot bloat the chat row.
+ */
+export type IFileEditAction = {
+  type: 'file_edit';
+  action: {
+    /** Relative to the workspace root */
+    path: string;
+    operation: 'create' | 'edit' | 'overwrite' | 'delete';
+    additions: number;
+    deletions: number;
+    hunks: DiffHunk[];
+    truncated: boolean;
+    binary?: boolean;
+  }
+}
+
+/**
+ * A shell command the agent ran in the workspace (see the run-command tool). Rendered as a
+ * terminal card with the exit code and the tail of the output.
+ */
+export type ICommandRunAction = {
+  type: 'command_run';
+  action: {
+    command: string;
+    /** Relative to the workspace root, '' = root */
+    cwd: string;
+    exitCode: number;
+    /** Combined stdout + stderr, tail-truncated */
+    output: string;
+    durationMs: number;
+    timedOut: boolean;
+    killed: boolean;
+  }
+}
+
+/** A git operation the agent ran (commit, clone, push ...) - rendered as a compact card that opens the Git screen */
+export type IGitAction = {
+  type: 'git_operation';
+  action: {
+    operation: 'clone' | 'commit' | 'push' | 'pull' | 'init' | 'checkout';
+    /** Repository folder relative to the workspace root */
+    repo: string;
+    summary: string;
+  }
+}
+
 export type IAgentCitation = IAgentWebSearchCitation | IAgentCalendarEventCitation;
 export type IChatCitation = IDocumentCitation | IAgentCitation;
 /**
@@ -256,7 +306,7 @@ export type IEmailDraftAction = {
   }
 }
 
-export type IAgentAction = IEmailAction | IEmailDraftAction | ITextAction | ITextDraftAction |ICalendarEventAction | IFileDownloadAction | IScheduledJobCreatedAction | IReminderAction;
+export type IAgentAction = IEmailAction | IEmailDraftAction | ITextAction | ITextDraftAction | ICalendarEventAction | IFileDownloadAction | IScheduledJobCreatedAction | IReminderAction | IFileEditAction | ICommandRunAction | IGitAction;
 export type WorkspaceChatResponseType = {
   textResponse: string;
   thoughts: string[];

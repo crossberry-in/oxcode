@@ -10,6 +10,8 @@ import {
   ChartBar,
   Plugs,
   Wrench,
+  Code,
+  Stack,
   GithubLogo,
   Scroll,
   ShieldCheck,
@@ -238,6 +240,14 @@ export function MainView({ goToPage }: MainViewProps) {
             <Text style={{ color: '#9F9FA0' }} className="text-sm">
               {t('settings.llm_preference.description')}
             </Text>
+            <TouchableOpacity
+              style={{ backgroundColor: '#1B1B1E', padding: 14, gap: 10 }}
+              className="w-full flex flex-row items-center rounded-lg"
+              onPress={() => goToPage('custom_providers')}>
+              <Stack size={18} color="#FFF" />
+              <Text className="text-white text-lg flex-1">{t('settings.custom_providers.row')}</Text>
+              <CaretRight size={18} color="#9F9FA0" />
+            </TouchableOpacity>
           </View>
 
           {/* Tools - remote MCP tool connectors (NxMirror) the chat model can use */}
@@ -258,6 +268,13 @@ export function MainView({ goToPage }: MainViewProps) {
                 icon={<Plugs size={18} color="#FFF" />}
                 onPress={() => goToPage('nxmirror_connector')}
                 value={nxmirrorStatus}
+              />
+              <SupportItem
+                title={t('settings.tools.code_workspace')}
+                icon={<Code size={18} color="#FFF" />}
+                onPress={() => {
+                  uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, { path: PATHS.code });
+                }}
               />
               <SupportItem
                 title={t('settings.tools.all_tools')}

@@ -20,7 +20,7 @@ export { isOnDeviceProvider, isOnDeviceProviderName, toolSupportsProvider } from
  * page that opens a sub-page with one toggle per tool (mirrors how the desktop app groups the
  * create-files skills).
  */
-export type ToolGroupId = 'createFiles' | 'calendar';
+export type ToolGroupId = 'createFiles' | 'calendar' | 'workspace' | 'git';
 export type ToolGroup = {
     id: ToolGroupId;
     /** Which section of the tools sheet the group's row sits in - same as its tools' category */
@@ -38,6 +38,20 @@ export const TOOL_GROUPS: Record<ToolGroupId, ToolGroup> = {
         get name() { return i18n.t('tools.groups.create_files.name'); },
         get description() { return i18n.t('tools.groups.create_files.description'); },
         get note() { return i18n.t('tools.groups.create_files.note'); },
+    },
+    workspace: {
+        id: 'workspace',
+        category: 'default',
+        get name() { return i18n.t('tools.groups.workspace.name'); },
+        get description() { return i18n.t('tools.groups.workspace.description'); },
+        get note() { return i18n.t('tools.groups.workspace.note'); },
+    },
+    git: {
+        id: 'git',
+        category: 'default',
+        get name() { return i18n.t('tools.groups.git.name'); },
+        get description() { return i18n.t('tools.groups.git.description'); },
+        get note() { return i18n.t('tools.groups.git.note'); },
     },
     calendar: {
         id: 'calendar',
@@ -157,6 +171,21 @@ class ToolsManager {
         Tools.createFiles.createPdfFile,
         Tools.createFiles.createDocxFile,
         Tools.createFiles.createPptxPresentation,
+        Tools.workspace.listFiles,
+        Tools.workspace.readFile,
+        Tools.workspace.searchWorkspace,
+        Tools.workspace.writeFile,
+        Tools.workspace.editFile,
+        Tools.workspace.deleteFile,
+        // Shell commands go through the native OxShell module, which only Android has
+        ...(Platform.OS === 'android' ? [Tools.workspace.runShellCommand] : []),
+        Tools.git.gitRepos,
+        Tools.git.gitStatus,
+        Tools.git.gitDiff,
+        Tools.git.gitLog,
+        Tools.git.gitCommit,
+        Tools.git.gitClone,
+        Tools.git.gitPush,
         Tools.appConnections.draftEmail,
         Tools.appConnections.draftText,
         Tools.appConnections.calendarEventCreation,

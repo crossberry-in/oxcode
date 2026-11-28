@@ -1,11 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 import { BottomSheetScrollView, BottomSheetTextInput } from '@gorhom/bottom-sheet';
-import { ArrowLeft, CaretDown, Check, MagnifyingGlass, PencilSimple, X } from 'phosphor-react-native';
+import { ArrowLeft, CaretDown, Check, MagnifyingGlass, PencilSimple, Plus, X } from 'phosphor-react-native';
 import { useTranslation } from 'react-i18next';
 import ExperimentalBadge from '@/components/LLMSelection/ExperimentalBadge';
+import useAllProviders from '@/hooks/useAllProviders';
+import uiStore from '@/store/UIStore';
+import { PATHS } from '@/utils/paths';
 import {
-  AVAILABLE_LLM_PROVIDERS,
   findProviderDefinition,
   groupProvidersForPicker,
   type LLMProviderDefinition,
@@ -47,6 +49,7 @@ export default function ProviderPicker({
   onSelect,
   onEdit,
   onBack,
+  onAddCustom,
 }: {
   currentProvider: string;
   configuredProviders: string[];
@@ -54,13 +57,16 @@ export default function ProviderPicker({
   onSelect: (provider: string) => void;
   onEdit: (provider: string) => void;
   onBack: () => void;
+  /** Opens Settings > Custom providers; the caller closes the sheet first. */
+  onAddCustom?: () => void;
 }) {
   const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
+  const allProviders = useAllProviders();
 
   const sections = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    const matches = AVAILABLE_LLM_PROVIDERS.filter(
+    const matches = allProviders.filter(
       p => !query || p.name.toLowerCase().includes(query) || t(p.description).toLowerCase().includes(query),
     );
     // On-device needs no credentials, so it is always ready to switch to.
@@ -71,7 +77,7 @@ export default function ProviderPicker({
       ...(pinned.length ? [{ title: 'top_bar.model_chip.configured', providers: pinned, pinned: true }] : []),
       ...rest.map(section => ({ ...section, pinned: false })),
     ];
-  }, [searchQuery, configuredProviders, t]);
+  }, [searchQuery, configuredProviders, t, allProviders]);
 
   const renderRow = (provider: LLMProviderDefinition, pinned: boolean) => {
     const isSelected = provider.value === currentProvider;
@@ -152,6 +158,22 @@ export default function ProviderPicker({
             {section.providers.map(provider => renderRow(provider, section.pinned))}
           </View>
         ))}
+        <TouchableOpacity
+          disabled={disabled}
+          onPress={() => {
+            onAddCustom?.();
+            uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, { path: PATHS.user_settings, params: { page: 'custom_providers' } });
+          }}
+          className="flex flex-row items-center w-full rounded-lg px-2"
+          style={{ paddingVertical: 12, gap: 12, marginTop: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: 'rgba(255,255,255,0.18)' }}>
+          <View style={{ width: 32, height: 32 }} className="rounded-lg bg-[#27282A] flex items-center justify-center">
+            <Plus size={18} color="#7cd4fd" weight="bold" />
+          </View>
+          <View className="flex-1">
+            <Text className="text-white text-base">{t('top_bar.model_chip.add_custom_provider')}</Text>
+            <Text className="text-[#9F9FA0] text-xs" numberOfLines={1}>{t('top_bar.model_chip.add_custom_provider_hint')}</Text>
+          </View>
+        </TouchableOpacity>
       </BottomSheetScrollView>
     </View>
   );

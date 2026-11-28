@@ -4,6 +4,7 @@ import getLLM, { LLMProvider } from '@/utils/AiProviders';
 import { OnDeviceProviderConstructorProps } from '@/utils/AiProviders/onDevice';
 import { findProviderDefinition, providerDisplayName } from '@/utils/llmproviders';
 import ToolsManager from '@/utils/ToolsManager';
+import { loadCustomProviders } from '@/utils/customProviders';
 
 interface LLMPreferenceContextType {
     llmPreferences: { provider: string; config: any };
@@ -34,6 +35,8 @@ export function LLMPreferenceProvider({ children }: { children: ReactNode }) {
         try {
             setIsLoading(true);
             setError(null);
+            // Custom providers must be in the registry before their definitions are looked up
+            await loadCustomProviders().catch((e) => console.error('Error loading custom providers:', e));
             const preferences = await uiStore.getFromStorage('llmPreference', { provider: 'unknown', config: {} });
             if (!preferences.provider || preferences.provider === 'unknown') return setLlmPreferences(preferences); // if provider is unknown, don't fetch the LLM provider
             setLlmPreferences(preferences);

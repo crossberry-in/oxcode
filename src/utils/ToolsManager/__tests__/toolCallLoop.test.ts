@@ -1,7 +1,7 @@
 jest.mock('@/store/UIStore', () => ({ __esModule: true, default: { getFromStorage: jest.fn() } }));
 jest.mock('@/utils/Telemetry', () => ({ __esModule: true, default: { logEvent: jest.fn(), CUSTOM_EVENTS: { ACTIONS: {} } } }));
 jest.mock('@/i18n', () => ({ __esModule: true, default: { t: (key: string) => key } }));
-jest.mock('../tools', () => ({ __esModule: true, default: { default: {}, createFiles: {}, appConnections: {}, calendar: {} } }));
+jest.mock('../tools', () => ({ __esModule: true, default: { default: {}, createFiles: {}, workspace: {}, git: {}, appConnections: {}, calendar: {} } }));
 jest.mock('../toolReranker', () => ({ __esModule: true, default: class {} }));
 jest.mock('../../chat/contextCompaction', () => ({ truncateMiddle: (text: string) => text }));
 jest.mock('../../constants', () => ({ generateUUID: () => 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee' }));

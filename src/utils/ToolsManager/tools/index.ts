@@ -10,6 +10,7 @@ import summarize from './summarize';
 import createFiles from './createFiles';
 import createScheduledJob from './createScheduledJob';
 import setReminder from './setReminder';
+import { gitTools, workspaceTools } from './workspace';
 
 export default {
     default: {
@@ -21,6 +22,8 @@ export default {
         createScheduledJob,
     },
     createFiles,
+    workspace: workspaceTools,
+    git: gitTools,
     appConnections: {
         draftEmail,
         draftText,

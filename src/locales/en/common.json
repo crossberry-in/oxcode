@@ -204,7 +204,8 @@
       "status_not_connected": "Not connected",
       "status_off": "Off",
       "status_tools_one": "{{count}} tool on",
-      "status_tools_other": "{{count}} tools on"
+      "status_tools_other": "{{count}} tools on",
+      "code_workspace": "Code workspace (files, terminal, git)"
     },
     "nxmirror": {
       "title": "NxMirror MCP",
@@ -235,6 +236,39 @@
       "disconnect": "Disconnect",
       "disconnect_title": "Disconnect NxMirror?",
       "disconnect_message": "The API key is removed from this device and the chat model can no longer use NxMirror tools."
+    },
+    "custom_providers": {
+      "row": "Custom providers",
+      "title": "Custom Providers",
+      "description": "Add any OpenAI-compatible endpoint (Groq, Together, vLLM, a llama.cpp or LiteLLM server on your network, a company gateway…). Each one gets its own name and id and shows up in every provider picker. You can add as many as you like.",
+      "add": "Add custom provider",
+      "new_title": "New provider",
+      "edit_title": "Edit provider",
+      "in_use": "In use",
+      "name": "Name",
+      "id": "Id",
+      "id_help": "Lowercase letters, numbers and dashes. Stored as {{value}} and cannot be changed later.",
+      "id_locked": "The id cannot be changed. Delete the provider and add it again to use a different id.",
+      "base_url": "Base URL",
+      "api_key": "API key",
+      "model": "Model",
+      "model_placeholder": "Model id, e.g. llama-3.3-70b-versatile",
+      "test": "Test & load models",
+      "test_failed": "Could not reach the provider",
+      "no_models": "Connected, but the endpoint did not list any models. Type the model id below.",
+      "save_and_use": "Save & use",
+      "saved": "Saved {{name}}",
+      "now_using": "Now chatting with {{name}}",
+      "delete_title": "Delete {{name}}?",
+      "delete_body": "The provider and its saved API key will be removed from this device.",
+      "delete_active_body": "This provider is in use right now. OxCode will switch back to the on-device model, then remove the provider and its saved API key.",
+      "errors": {
+        "name_required": "Give the provider a name.",
+        "id_invalid": "The id must start with a letter or number and use only lowercase letters, numbers and dashes (max 40).",
+        "id_taken": "Another provider already uses this id.",
+        "base_url_invalid": "Enter a valid http:// or https:// base URL.",
+        "model_required": "Choose or type a model before using this provider."
+      }
     }
   },
   "chat": {
@@ -468,6 +502,26 @@
     },
     "status": {
       "recalling_notes": "Recalling workspace notes"
+    },
+    "workspace_card": {
+      "created": "Created",
+      "edited": "Edited",
+      "overwritten": "Overwrote",
+      "deleted": "Deleted",
+      "open_file": "Open file",
+      "exit_code": "exit {{code}}",
+      "timed_out": "timed out",
+      "stopped": "stopped",
+      "show_all_output_one": "Show all output ({{count}} line)",
+      "show_all_output_other": "Show all output ({{count}} lines)",
+      "show_less": "Show less",
+      "git_clone": "Cloned repository",
+      "git_commit": "Committed",
+      "git_push": "Pushed",
+      "git_pull": "Pulled",
+      "git_init": "Created repository",
+      "git_checkout": "Switched branch",
+      "open_git": "Open in Git"
     }
   },
   "quick_context": {
@@ -649,6 +703,16 @@
         "name": "Calendar",
         "description": "Let the assistant add events to your calendar and read what is on it.",
         "note": "Events the assistant drafts open in your calendar app for you to save. Reading your calendar needs calendar access, which is asked for when you turn it on."
+      },
+      "workspace": {
+        "name": "Workspace & Terminal",
+        "description": "Let the assistant read, create and edit files in your code workspace and run shell commands.",
+        "note": "Files live in OxCode's private workspace folder. Writing, editing, deleting and running commands always show you a preview (diff or command) and wait for your approval unless you auto-approve them."
+      },
+      "git": {
+        "name": "Git",
+        "description": "Let the assistant inspect, commit, clone and push git repositories in your workspace.",
+        "note": "Uses the GitHub token saved in Code workspace › Git settings. Commits, clones and pushes need your approval."
       }
     },
     "reranker": {
@@ -793,6 +857,87 @@
     "mcp": {
       "calling": "Calling {{tool}} on {{connector}}",
       "approval_description": "{{connector}} wants to run {{tool}}, which can change data in your account."
+    },
+    "workspace": {
+      "list_files": {
+        "name": "List files",
+        "description": "List the files and folders in the workspace."
+      },
+      "read_file": {
+        "name": "Read file",
+        "description": "Read a text file from the workspace."
+      },
+      "search_files": {
+        "name": "Search files",
+        "description": "Find files by name or search text inside them."
+      },
+      "write_file": {
+        "name": "Write file",
+        "description": "Create a new file or replace an existing one."
+      },
+      "edit_file": {
+        "name": "Edit file",
+        "description": "Change part of a file by replacing exact text."
+      },
+      "delete_file": {
+        "name": "Delete file",
+        "description": "Delete a file or folder from the workspace."
+      },
+      "run_command": {
+        "name": "Run command",
+        "description": "Run a shell command in the workspace."
+      },
+      "status": {
+        "listing": "Listing {{path}}",
+        "reading": "Reading {{path}}",
+        "searching": "Searching for {{query}}",
+        "running": "Running {{command}}"
+      },
+      "approval": {
+        "create_file": "Create {{path}}?",
+        "overwrite_file": "Overwrite {{path}}?",
+        "edit_file": "Edit {{path}}?",
+        "delete_file": "Delete {{path}}?",
+        "delete_folder": "Delete the folder {{path}} and everything in it?",
+        "run_command": "Run this command in {{cwd}}?"
+      }
+    },
+    "git": {
+      "list_repos": {
+        "name": "List repositories",
+        "description": "List the git repositories in the workspace."
+      },
+      "status": {
+        "name": "Git status",
+        "description": "Show changed, staged and untracked files.",
+        "clone_progress": "Cloning: {{phase}}"
+      },
+      "diff": {
+        "name": "Git diff",
+        "description": "Show the changes made to a file."
+      },
+      "log": {
+        "name": "Git log",
+        "description": "Show recent commits."
+      },
+      "commit": {
+        "name": "Git commit",
+        "description": "Commit changes to a repository."
+      },
+      "clone": {
+        "name": "Git clone",
+        "description": "Clone a repository into the workspace."
+      },
+      "push": {
+        "name": "Git push",
+        "description": "Push commits to the remote."
+      },
+      "approval": {
+        "commit_one": "Commit {{count}} file in {{repo}}?",
+        "commit_other": "Commit {{count}} files in {{repo}}?",
+        "clone": "Clone {{url}} into {{dir}}?",
+        "push": "Push {{branch}} to {{remote}}?"
+      }
     }
   },
   "top_bar": {
@@ -817,7 +962,9 @@
       "connect": "Connect",
       "connecting": "Connecting...",
       "connect_failed": "Could not load models from {{provider}}. Check the details above, or enter a model name to use it anyway.",
-      "model": "Model"
+      "model": "Model",
+      "add_custom_provider": "Add custom provider",
+      "add_custom_provider_hint": "Any OpenAI-compatible endpoint, with your own name and id"
     },
     "dev_shortcut_hint_one": "Press {{count}} more time to open developer tools",
     "dev_shortcut_hint_other": "Press {{count}} more times to open developer tools",
@@ -870,7 +1017,8 @@
     "rename_thread": "Rename Thread",
     "rename_thread_placeholder": "Enter new thread name",
     "settings": "Settings",
-    "tools": "Tools"
+    "tools": "Tools",
+    "code": "Code workspace"
   },
   "hf_import": {
     "title": "Add a model from Hugging Face",
@@ -1038,12 +1186,14 @@
       "localai": "Run LLMs locally on your own machine.",
       "lemonade": "Run LLMs on AMD hardware with Lemonade Server.",
       "llmman": "Run LLMs locally using llmman.",
-      "generic_openai": "Connect to any OpenAi-compatible service via a custom configuration"
+      "generic_openai": "Connect to any OpenAi-compatible service via a custom configuration",
+      "custom": "Your own OpenAI-compatible endpoint"
     },
     "experimental": "Experimental",
     "sections": {
       "local": "Local Providers",
-      "cloud": "Cloud Providers"
+      "cloud": "Cloud Providers",
+      "custom": "Custom Providers"
     },
     "validation": {
       "unknown_provider": "Unknown provider.",
@@ -1494,5 +1644,155 @@
   },
   "deep_links": {
     "finish_onboarding": "Finish setting up OxCode before opening links to it"
+  },
+  "code": {
+    "title": "Code",
+    "tabs": {
+      "files": "Files",
+      "terminal": "Terminal",
+      "git": "Git",
+      "actions": "Actions"
+    },
+    "block": {
+      "plain": "text",
+      "copy_label": "Copy code"
+    },
+    "diff": {
+      "binary": "Binary file - no preview",
+      "no_changes": "No changes",
+      "more_lines_one": "{{count}} more line not shown",
+      "more_lines_other": "{{count}} more lines not shown",
+      "truncated": "Diff truncated"
+    },
+    "files": {
+      "empty_title": "This folder is empty",
+      "empty_body": "Create a file or folder, clone a repository from the Git tab, or ask the assistant to create files for you.",
+      "new_file": "New file",
+      "file_name_placeholder": "file name, e.g. main.py",
+      "folder_name_placeholder": "folder name",
+      "footer": "Workspace path: {{path}}",
+      "editing": "Editing",
+      "review": "Review",
+      "review_changes": "Review changes",
+      "saved": "Saved {{name}}",
+      "binary_file": "Binary file - it cannot be shown as text.",
+      "too_large_to_edit": "This file is too large to edit on the device.",
+      "lines_one": "{{count}} line",
+      "lines_other": "{{count}} lines",
+      "delete_title": "Delete {{name}}?",
+      "delete_file_body": "The file will be permanently deleted.",
+      "delete_folder_body": "The folder and everything inside it will be permanently deleted."
+    },
+    "terminal": {
+      "welcome": "OxCode terminal - commands run in your workspace with the Android shell (sh, toybox). Each command runs on its own; use \"cd dir && cmd\" to chain.",
+      "placeholder": "Type a command…",
+      "run": "Run",
+      "running": "Running…",
+      "previous_command": "Previous command",
+      "exit_code": "exit {{code}}",
+      "timed_out": "Timed out",
+      "unsupported_title": "Terminal not available",
+      "unsupported_body": "Running shell commands is only supported on Android."
+    },
+    "git": {
+      "repositories": "Repositories",
+      "clone": "Clone",
+      "new_repo": "New",
+      "new_repo_label": "Repository folder",
+      "new_repo_help": "Creates the folder in your workspace and runs git init.",
+      "no_repos_title": "No repositories yet",
+      "no_repos_body": "Clone a repository from GitHub or create a new one.",
+      "failed": "Git error",
+      "clean": "Nothing to commit - working tree clean.",
+      "changes_one": "Changes ({{count}})",
+      "changes_other": "Changes ({{count}})",
+      "staged_changes_one": "Staged ({{count}})",
+      "staged_changes_other": "Staged ({{count}})",
+      "stage": "Stage",
+      "unstage": "Unstage",
+      "stage_all": "Stage all",
+      "unstage_all": "Unstage all",
+      "long_press_hint": "Tap a file to see its diff. Long-press to discard changes.",
+      "discard": "Discard",
+      "discard_title": "Discard changes?",
+      "discard_body": "Your changes to {{path}} will be lost.",
+      "change_added": "Added",
+      "change_modified": "Modified",
+      "change_deleted": "Deleted",
+      "change_untracked": "Untracked",
+      "commit_placeholder": "Commit message",
+      "commit_staged_one": "Commit {{count}} staged file",
+      "commit_staged_other": "Commit {{count}} staged files",
+      "commit_all_one": "Commit {{count}} file",
+      "commit_all_other": "Commit {{count}} files",
+      "committed_one": "Committed {{count}} file ({{oid}})",
+      "committed_other": "Committed {{count}} files ({{oid}})",
+      "history": "History",
+      "no_commits": "No commits yet",
+      "branches": "Branches",
+      "new_branch_placeholder": "new-branch-name",
+      "switched": "Switched to {{branch}}",
+      "detached": "Detached HEAD",
+      "remote": "Remote",
+      "no_remote": "No remote",
+      "pull": "Pull",
+      "pulled": "Pulled latest changes",
+      "push": "Push",
+      "pushed": "Pushed",
+      "clone_title": "Clone repository",
+      "clone_url": "Repository URL",
+      "clone_folder": "Folder",
+      "clone_branch": "Branch",
+      "clone_branch_placeholder": "default branch",
+      "clone_help": "Shallow clone (latest commit only) to keep it fast. Private repos need a token in Git settings.",
+      "clone_starting": "Cloning…",
+      "cloned": "Cloned into {{dir}}",
+      "settings_title": "Git settings",
+      "settings_saved": "Git settings saved",
+      "token_section": "GitHub access",
+      "token_label": "Personal access token",
+      "token_saved_placeholder": "Token saved - type to replace",
+      "token_help": "Used for private repos, push and GitHub Actions. Stored in the device keychain. Needs repo and workflow scopes.",
+      "token_remove": "Remove token",
+      "token_removed": "Token removed",
+      "author_section": "Commit author",
+      "author_name": "Name",
+      "author_email": "Email",
+      "engine_note": "Git runs inside OxCode (isomorphic-git) - no Termux or root needed. Large repos and submodules are not supported."
+    },
+    "actions": {
+      "no_repo_title": "Connect a GitHub repository",
+      "no_repo_body": "Open a repository with a GitHub remote, or type owner/repo below.",
+      "open_repo": "Open",
+      "invalid_repo": "Use the owner/repo format.",
+      "failed": "GitHub error",
+      "open_github": "Open on GitHub",
+      "workflows_one": "Workflows ({{count}})",
+      "workflows_other": "Workflows ({{count}})",
+      "no_workflows": "This repository has no workflows.",
+      "dispatch_hint": "Run is available for workflows with a workflow_dispatch trigger.",
+      "run": "Run",
+      "dispatch_title": "Run {{name}}?",
+      "dispatch_body": "The workflow will run on {{ref}}.",
+      "dispatched": "Workflow started - it can take a few seconds to show up.",
+      "recent_runs": "Recent runs",
+      "no_runs": "No workflow runs yet.",
+      "run_meta": "{{event}} · {{actor}} · {{time}}",
+      "outcome_success": "Success",
+      "outcome_failure": "Failed",
+      "outcome_running": "Running",
+      "outcome_queued": "Queued",
+      "outcome_cancelled": "Cancelled",
+      "outcome_skipped": "Skipped",
+      "cancel_run": "Cancel",
+      "cancel_requested": "Cancellation requested",
+      "rerun": "Re-run",
+      "rerun_failed": "Re-run failed jobs",
+      "rerun_requested": "Re-run requested",
+      "logs": "Logs",
+      "jobs": "Jobs",
+      "artifacts": "Artifacts",
+      "artifact_expired": "Expired"
+    }
   }
 }

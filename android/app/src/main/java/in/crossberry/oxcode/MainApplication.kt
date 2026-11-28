@@ -22,6 +22,7 @@ import `in`.crossberry.oxcode.messaging.MessagingPackage
 import `in`.crossberry.oxcode.alarms.AlarmPackage
 import `in`.crossberry.oxcode.loopbackauth.LoopbackAuthPackage
 import `in`.crossberry.oxcode.network.SafeCookieJarContainer
+import `in`.crossberry.oxcode.shell.ShellPackage
 
 class MainApplication : Application(), ReactApplication {
 
@@ -44,6 +45,7 @@ class MainApplication : Application(), ReactApplication {
               add(MessagingPackage())
               add(AlarmPackage())
               add(LoopbackAuthPackage())
+              add(ShellPackage())
             }
 
         override fun getJSMainModuleName(): String = "index"

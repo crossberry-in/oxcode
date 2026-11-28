@@ -51,6 +51,9 @@ function getLLM(provider: string, config: { [key: string]: any } = {}): LLMProvi
   const hosted = { apiKey: config.apiKey, model: config.model };
   const selfHosted = { baseURL: config.baseUrl, apiKey: config.apiKey, model: config.model };
 
+  // User-created providers (Settings > Custom providers) all speak the OpenAI API
+  if (provider.startsWith('custom:')) return new OpenAICompatible({ provider, config: selfHosted });
+
   switch (provider) {
     case 'openai':
       return new OpenAIProvider({ provider: 'openai', config: hosted });

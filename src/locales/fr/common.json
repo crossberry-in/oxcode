@@ -205,7 +205,8 @@
       "status_off": "Désactivé",
       "status_tools_many": "{{count}} outils actifs",
       "status_tools_one": "{{count}} outil actif",
-      "status_tools_other": "{{count}} outils actifs"
+      "status_tools_other": "{{count}} outils actifs",
+      "code_workspace": null
     },
     "nxmirror": {
       "title": "NxMirror MCP",
@@ -239,6 +240,39 @@
       "disconnect": "Déconnecter",
       "disconnect_title": "Déconnecter NxMirror ?",
       "disconnect_message": "La clé API est supprimée de cet appareil et le modèle du chat ne peut plus utiliser les outils NxMirror."
+    },
+    "custom_providers": {
+      "row": null,
+      "title": null,
+      "description": null,
+      "add": null,
+      "new_title": null,
+      "edit_title": null,
+      "in_use": null,
+      "name": null,
+      "id": null,
+      "id_help": null,
+      "id_locked": null,
+      "base_url": null,
+      "api_key": null,
+      "model": null,
+      "model_placeholder": null,
+      "test": null,
+      "test_failed": null,
+      "no_models": null,
+      "save_and_use": null,
+      "saved": null,
+      "now_using": null,
+      "delete_title": null,
+      "delete_body": null,
+      "delete_active_body": null,
+      "errors": {
+        "name_required": null,
+        "id_invalid": null,
+        "id_taken": null,
+        "base_url_invalid": null,
+        "model_required": null
+      }
     }
   },
   "chat": {
@@ -485,6 +519,27 @@
     },
     "status": {
       "recalling_notes": "Rappel des notes d'espace de travail"
+    },
+    "workspace_card": {
+      "created": null,
+      "edited": null,
+      "overwritten": null,
+      "deleted": null,
+      "open_file": null,
+      "exit_code": null,
+      "timed_out": null,
+      "stopped": null,
+      "show_all_output_many": null,
+      "show_all_output_one": null,
+      "show_all_output_other": null,
+      "show_less": null,
+      "git_clone": null,
+      "git_commit": null,
+      "git_push": null,
+      "git_pull": null,
+      "git_init": null,
+      "git_checkout": null,
+      "open_git": null
     }
   },
   "quick_context": {
@@ -674,6 +729,16 @@
         "name": "Calendrier",
         "description": "Laissez l'assistant ajouter des événements à votre calendrier et lire son contenu.",
         "note": "Les événements que l'assistant crée sont automatiquement ajoutés à votre calendrier, pour que vous puissiez les enregistrer. L'accès à votre calendrier est nécessaire pour consulter les événements, et il est demandé lors de l'activation."
+      },
+      "workspace": {
+        "name": null,
+        "description": null,
+        "note": null
+      },
+      "git": {
+        "name": null,
+        "description": null,
+        "note": null
       }
     },
     "reranker": {
@@ -828,6 +893,88 @@
     "mcp": {
       "calling": "Appel de {{tool}} sur {{connector}}",
       "approval_description": "{{connector}} veut exécuter {{tool}}, qui peut modifier des données de votre compte."
+    },
+    "workspace": {
+      "list_files": {
+        "name": null,
+        "description": null
+      },
+      "read_file": {
+        "name": null,
+        "description": null
+      },
+      "search_files": {
+        "name": null,
+        "description": null
+      },
+      "write_file": {
+        "name": null,
+        "description": null
+      },
+      "edit_file": {
+        "name": null,
+        "description": null
+      },
+      "delete_file": {
+        "name": null,
+        "description": null
+      },
+      "run_command": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "listing": null,
+        "reading": null,
+        "searching": null,
+        "running": null
+      },
+      "approval": {
+        "create_file": null,
+        "overwrite_file": null,
+        "edit_file": null,
+        "delete_file": null,
+        "delete_folder": null,
+        "run_command": null
+      }
+    },
+    "git": {
+      "list_repos": {
+        "name": null,
+        "description": null
+      },
+      "status": {
+        "name": null,
+        "description": null,
+        "clone_progress": null
+      },
+      "diff": {
+        "name": null,
+        "description": null
+      },
+      "log": {
+        "name": null,
+        "description": null
+      },
+      "commit": {
+        "name": null,
+        "description": null
+      },
+      "clone": {
+        "name": null,
+        "description": null
+      },
+      "push": {
+        "name": null,
+        "description": null
+      },
+      "approval": {
+        "commit_many": null,
+        "commit_one": null,
+        "commit_other": null,
+        "clone": null,
+        "push": null
+      }
     }
   },
   "top_bar": {
@@ -852,7 +999,9 @@
       "connect": "Se connecter",
       "connecting": "Connexion...",
       "connect_failed": "Impossible de charger les modèles depuis {{provider}}. Veuillez vérifier les détails ci-dessus, ou saisissez le nom d'un modèle pour l'utiliser.",
-      "model": "Modèle"
+      "model": "Modèle",
+      "add_custom_provider": null,
+      "add_custom_provider_hint": null
     },
     "dev_shortcut_hint_many": "Appuyez {{count}} fois de plus pour ouvrir les outils de développeur",
     "dev_shortcut_hint_one": "Appuyez {{count}} fois de plus pour ouvrir les outils de développeur",
@@ -907,7 +1056,8 @@
     "rename_thread": "Renommer le fil",
     "rename_thread_placeholder": "Entrez le nouveau nom du fil",
     "settings": "Réglages",
-    "tools": "Outils"
+    "tools": "Outils",
+    "code": null
   },
   "hf_import": {
     "title": "Ajouter un modèle à partir de Hugging Face",
@@ -1083,12 +1233,14 @@
       "localai": "Exécutez les LLM localement sur votre propre machine.",
       "lemonade": "Exécutez les LLM sur le matériel AMD avec Lemonade Server.",
       "llmman": "Exécutez les LLM localement en utilisant llmman.",
-      "generic_openai": "Connectez-vous à n'importe quel service compatible OpenAI via une configuration personnalisée"
+      "generic_openai": "Connectez-vous à n'importe quel service compatible OpenAI via une configuration personnalisée",
+      "custom": null
     },
     "experimental": "Expérimental",
     "sections": {
       "local": "Fournisseurs locaux",
-      "cloud": "Fournisseurs cloud"
+      "cloud": "Fournisseurs cloud",
+      "custom": null
     },
     "validation": {
       "unknown_provider": "Fournisseur inconnu.",
@@ -1544,5 +1696,163 @@
   },
   "deep_links": {
     "finish_onboarding": "Terminez la configuration d'OxCode avant d'ouvrir des liens vers celui-ci"
+  },
+  "code": {
+    "title": null,
+    "tabs": {
+      "files": null,
+      "terminal": null,
+      "git": null,
+      "actions": null
+    },
+    "block": {
+      "plain": null,
+      "copy_label": null
+    },
+    "diff": {
+      "binary": null,
+      "no_changes": null,
+      "more_lines_many": null,
+      "more_lines_one": null,
+      "more_lines_other": null,
+      "truncated": null
+    },
+    "files": {
+      "empty_title": null,
+      "empty_body": null,
+      "new_file": null,
+      "file_name_placeholder": null,
+      "folder_name_placeholder": null,
+      "footer": null,
+      "editing": null,
+      "review": null,
+      "review_changes": null,
+      "saved": null,
+      "binary_file": null,
+      "too_large_to_edit": null,
+      "lines_many": null,
+      "lines_one": null,
+      "lines_other": null,
+      "delete_title": null,
+      "delete_file_body": null,
+      "delete_folder_body": null
+    },
+    "terminal": {
+      "welcome": null,
+      "placeholder": null,
+      "run": null,
+      "running": null,
+      "previous_command": null,
+      "exit_code": null,
+      "timed_out": null,
+      "unsupported_title": null,
+      "unsupported_body": null
+    },
+    "git": {
+      "repositories": null,
+      "clone": null,
+      "new_repo": null,
+      "new_repo_label": null,
+      "new_repo_help": null,
+      "no_repos_title": null,
+      "no_repos_body": null,
+      "failed": null,
+      "clean": null,
+      "changes_many": null,
+      "changes_one": null,
+      "changes_other": null,
+      "staged_changes_many": null,
+      "staged_changes_one": null,
+      "staged_changes_other": null,
+      "stage": null,
+      "unstage": null,
+      "stage_all": null,
+      "unstage_all": null,
+      "long_press_hint": null,
+      "discard": null,
+      "discard_title": null,
+      "discard_body": null,
+      "change_added": null,
+      "change_modified": null,
+      "change_deleted": null,
+      "change_untracked": null,
+      "commit_placeholder": null,
+      "commit_staged_many": null,
+      "commit_staged_one": null,
+      "commit_staged_other": null,
+      "commit_all_many": null,
+      "commit_all_one": null,
+      "commit_all_other": null,
+      "committed_many": null,
+      "committed_one": null,
+      "committed_other": null,
+      "history": null,
+      "no_commits": null,
+      "branches": null,
+      "new_branch_placeholder": null,
+      "switched": null,
+      "detached": null,
+      "remote": null,
+      "no_remote": null,
+      "pull": null,
+      "pulled": null,
+      "push": null,
+      "pushed": null,
+      "clone_title": null,
+      "clone_url": null,
+      "clone_folder": null,
+      "clone_branch": null,
+      "clone_branch_placeholder": null,
+      "clone_help": null,
+      "clone_starting": null,
+      "cloned": null,
+      "settings_title": null,
+      "settings_saved": null,
+      "token_section": null,
+      "token_label": null,
+      "token_saved_placeholder": null,
+      "token_help": null,
+      "token_remove": null,
+      "token_removed": null,
+      "author_section": null,
+      "author_name": null,
+      "author_email": null,
+      "engine_note": null
+    },
+    "actions": {
+      "no_repo_title": null,
+      "no_repo_body": null,
+      "open_repo": null,
+      "invalid_repo": null,
+      "failed": null,
+      "open_github": null,
+      "workflows_many": null,
+      "workflows_one": null,
+      "workflows_other": null,
+      "no_workflows": null,
+      "dispatch_hint": null,
+      "run": null,
+      "dispatch_title": null,
+      "dispatch_body": null,
+      "dispatched": null,
+      "recent_runs": null,
+      "no_runs": null,
+      "run_meta": null,
+      "outcome_success": null,
+      "outcome_failure": null,
+      "outcome_running": null,
+      "outcome_queued": null,
+      "outcome_cancelled": null,
+      "outcome_skipped": null,
+      "cancel_run": null,
+      "cancel_requested": null,
+      "rerun": null,
+      "rerun_failed": null,
+      "rerun_requested": null,
+      "logs": null,
+      "jobs": null,
+      "artifacts": null,
+      "artifact_expired": null
+    }
   }
 }

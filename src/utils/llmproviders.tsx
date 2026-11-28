@@ -12,8 +12,8 @@ export type ProviderConfig = {
 export type LLMProviderDefinition = {
   name: string;
   value: string;
-  /** Section the provider is listed under in the provider picker. */
-  category: 'local' | 'cloud';
+  /** Section the provider is listed under in the provider picker. `custom` = created by the user (see `customProviders.ts`). */
+  category: 'local' | 'cloud' | 'custom';
   logo: any;
   /** Translation key - resolve with t() when rendering. */
   description: string;
@@ -254,6 +254,59 @@ export const AVAILABLE_LLM_PROVIDERS: LLMProviderDefinition[] = [
   },
 ];
 
+// ---------------------------------------------------------------------------------------------
+// User-created custom providers
+// ---------------------------------------------------------------------------------------------
+
+/** Prefix of the provider value of a user-created OpenAI-compatible provider: `custom:<id>` */
+export const CUSTOM_PROVIDER_PREFIX = 'custom:';
+
+export function isCustomProvider(value: string | null | undefined): boolean {
+  return typeof value === 'string' && value.startsWith(CUSTOM_PROVIDER_PREFIX);
+}
+
+export function customProviderId(value: string): string {
+  return value.slice(CUSTOM_PROVIDER_PREFIX.length);
+}
+
+/** Minimal description of a custom provider - the persisted list lives in `customProviders.ts` */
+export type CustomProviderInfo = { id: string; name: string; baseUrl: string };
+
+/**
+ * Runtime registry of the user's custom providers, filled by `customProviders.ts` when they are
+ * loaded or edited. Kept here (not there) so this module has no storage dependency.
+ */
+let customDefinitions: LLMProviderDefinition[] = [];
+const registryListeners = new Set<() => void>();
+
+export function customProviderDefinition(info: CustomProviderInfo): LLMProviderDefinition {
+  return {
+    name: info.name,
+    value: `${CUSTOM_PROVIDER_PREFIX}${info.id}`,
+    category: 'custom',
+    logo: require('@/assets/llmprovider/generic-openai.png'),
+    description: tKey('providers.descriptions.custom'),
+    fields: { apiKey: 'optional', baseUrl: true },
+    defaultConfig: { apiKey: '', baseUrl: info.baseUrl, model: '' },
+    baseUrlPlaceholder: 'https://api.example.com/v1',
+  };
+}
+
+export function setCustomProviderDefinitions(list: CustomProviderInfo[]) {
+  customDefinitions = list.map(customProviderDefinition);
+  registryListeners.forEach((listener) => listener());
+}
+
+export function onCustomProvidersChanged(listener: () => void): () => void {
+  registryListeners.add(listener);
+  return () => registryListeners.delete(listener);
+}
+
+/** Built-in providers followed by the user's custom ones */
+export function getAllProviders(): LLMProviderDefinition[] {
+  return [...AVAILABLE_LLM_PROVIDERS, ...customDefinitions];
+}
+
 /** Display order of the local section - on-device first, Ollama last. */
 const LOCAL_PROVIDER_ORDER = ['native', 'lmstudio', 'localai', 'lemonade', 'llmman', 'litellm', 'ollama'];
 
@@ -270,7 +323,7 @@ export type LLMProviderSection = { title: string; providers: LLMProviderDefiniti
  *    alphabetically, and Generic OpenAI forced to the very end
  * Sections with no providers left after `exclude` are dropped.
  */
-export function groupProvidersForPicker(providers: LLMProviderDefinition[] = AVAILABLE_LLM_PROVIDERS): LLMProviderSection[] {
+export function groupProvidersForPicker(providers: LLMProviderDefinition[] = getAllProviders()): LLMProviderSection[] {
   const local = providers
     .filter((p) => p.category === 'local')
     .sort((a, b) => {
@@ -290,14 +343,24 @@ export function groupProvidersForPicker(providers: LLMProviderDefinition[] = AVA
       return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
     });
 
+  const custom = providers
+    .filter((p) => p.category === 'custom')
+    .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+
   return [
+    { title: tKey('providers.sections.custom'), providers: custom },
     { title: tKey('providers.sections.local'), providers: local },
     { title: tKey('providers.sections.cloud'), providers: cloud },
   ].filter((section) => section.providers.length > 0);
 }
 
 export function findProviderDefinition(value: string): LLMProviderDefinition | undefined {
-  return AVAILABLE_LLM_PROVIDERS.find((provider) => provider.value === value);
+  const builtIn = AVAILABLE_LLM_PROVIDERS.find((provider) => provider.value === value);
+  if (builtIn || !isCustomProvider(value)) return builtIn;
+  // Custom providers: from the registry, or a stand-in when it is not loaded yet (eg: a headless
+  // scheduled job run) so validation and getLLM still work from the saved config alone.
+  return customDefinitions.find((provider) => provider.value === value)
+    ?? customProviderDefinition({ id: customProviderId(value), name: customProviderId(value), baseUrl: '' });
 }
 
 export function providerDisplayName(value: string): string {

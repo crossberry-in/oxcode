@@ -45,7 +45,7 @@ import { Model } from '@/utils/types';
 import { WorkspaceType } from '@/database/models/Workspace';
 import { showToast } from '@/utils/Notification';
 import uiStore from '@/store/UIStore';
-import { AVAILABLE_LLM_PROVIDERS } from '@/utils/llmproviders';
+import { findProviderDefinition } from '@/utils/llmproviders';
 import HuggingFaceImport from '@/components/HuggingFaceImport';
 import AddFromHuggingFaceCard from '@/components/HuggingFaceImport/AddCard';
 import useModelFit from '@/hooks/useModelFit';
@@ -237,6 +237,7 @@ function ModelSheetContent({ bottomSheetRef }: { bottomSheetRef: React.RefObject
         onSelect={pickProvider}
         onEdit={provider => setView({ name: 'connect', provider })}
         onBack={() => setView({ name: 'models' })}
+        onAddCustom={() => closeModelSheet(bottomSheetRef)}
       />
     );
   }
@@ -727,7 +728,7 @@ function ProviderIcon({ provider, modelName }: { provider: string; modelName?: s
       : findIconByProvider(provider) || findIconByModelName(modelName);
   if (MonoIcon) return <MonoIcon width={CHIP_ICON_SIZE} height={CHIP_ICON_SIZE} color="#ffffff" style={CHIP_ICON_STYLE} />;
 
-  const legacyLogo = AVAILABLE_LLM_PROVIDERS.find(p => p.value === provider)?.logo;
+  const legacyLogo = findProviderDefinition(provider)?.logo;
   if (provider !== 'native' && legacyLogo) {
     return <Image source={legacyLogo} style={{ width: CHIP_ICON_SIZE, height: CHIP_ICON_SIZE, ...CHIP_ICON_STYLE }} />;
   }

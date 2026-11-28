@@ -199,6 +199,14 @@ const App = observer(() => {
                         />
 
                         <Drawer.Screen
+                          name={PATHS.code}
+                          component={gestureHandlerRootHOC(
+                            Screens.CodeWorkspace,
+                          )}
+                          options={{ headerShown: false }}
+                        />
+
+                        <Drawer.Screen
                           name={PATHS.developer.home}
                           component={gestureHandlerRootHOC(
                             Screens.DevToolsMenu,

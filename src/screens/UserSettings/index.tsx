@@ -11,6 +11,7 @@ import LanguageSettings from './Language';
 import ToolAutoApprovals from './ToolAutoApprovals';
 import ToolsSettings from './Tools';
 import NxMirrorConnector from './NxMirrorConnector';
+import CustomProviders from './CustomProviders';
 
 const PAGES = {
   main: (props: any) => <MainView {...props} />,
@@ -24,6 +25,7 @@ const PAGES = {
   tool_auto_approvals: (props: any) => <ToolAutoApprovals {...props} />,
   tools: (props: any) => <ToolsSettings {...props} />,
   nxmirror_connector: (props: any) => <NxMirrorConnector {...props} />,
+  custom_providers: (props: any) => <CustomProviders {...props} />,
 };
 export type IWorkspacePageKey = keyof typeof PAGES;
 

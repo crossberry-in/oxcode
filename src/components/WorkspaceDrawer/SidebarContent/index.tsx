@@ -4,7 +4,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import {
   DrawerContentScrollView,
 } from '@react-navigation/drawer';
-import { CaretRight, ClockCountdown, Gear, Plugs, QrCode } from 'phosphor-react-native';
+import { CaretRight, ClockCountdown, Code, Gear, Plugs, QrCode } from 'phosphor-react-native';
 import useUnreadScheduledJobRuns from '@/hooks/useUnreadScheduledJobRuns';
 import WorkspaceItem from './WorkspaceItem';
 import useWorkspaces from '@/hooks/useWorkspaces';
@@ -33,6 +33,17 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
       index: 0,
       // @ts-ignore
       routes: [{ name: PATHS.scheduled_jobs }],
+    });
+  }
+
+  const goToCode = () => {
+    uiStore.emitter.emit(uiStore.globalEvents.REDIRECT, {
+      path: PATHS.code,
+    });
+    navigation.reset({
+      index: 0,
+      // @ts-ignore
+      routes: [{ name: PATHS.code }],
     });
   }
 
@@ -86,6 +97,9 @@ export default function SidebarContent({ navigation }: { navigation: any }) {
           <View className='flex flex-row items-center justify-between pt-[20px] w-full p-[16px] border-b border-[--hex-gray-8] shrink-0'>
             <Text className='text-2xl font-semibold text-white'>{t('drawer.workspaces')}</Text>
             <View className='flex flex-row items-center' style={{ gap: 18 }}>
+              <TouchableOpacity activeOpacity={0.6} onPress={goToCode} accessibilityLabel={t('drawer.code')}>
+                <Code size={30} color='#FFF' />
+              </TouchableOpacity>
               <TouchableOpacity activeOpacity={0.6} onPress={goToScheduledJobs} accessibilityLabel={unseenJobRuns > 0 ? t('drawer.scheduled_jobs_unseen', { count: unseenJobRuns }) : t('drawer.scheduled_jobs')}>
                 <ClockCountdown size={30} color='#FFF' />
                 {unseenJobRuns > 0 && (
