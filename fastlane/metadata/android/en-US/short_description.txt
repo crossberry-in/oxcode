@@ -1,0 +1,1 @@
+Private, on-device AI chat. Run local GGUF models offline.
