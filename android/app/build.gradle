@@ -22,6 +22,21 @@ react {
 def enableProguardInReleaseBuilds = true
 
 /**
+ * Release signing: android/app/oxcode-upload-key.keystore plus passwords from .env or environment
+ * variables (APP_RELEASE_STORE_PASSWORD, APP_RELEASE_KEY_PASSWORD, optional APP_RELEASE_KEY_ALIAS).
+ */
+def releaseKeystoreFile = file("oxcode-upload-key.keystore")
+def hasReleaseKeystore = releaseKeystoreFile.exists()
+def releaseEnv = { String key -> project.env.get(key) ?: System.getenv(key) }
+if (!hasReleaseKeystore) {
+    logger.warn("[oxcode] ${releaseKeystoreFile} not found - release builds will be signed with the debug key.")
+}
+
+/** True while android/app/google-services.json is still the OxCode placeholder (no real Firebase project). */
+def googleServicesFile = file("google-services.json")
+def usingPlaceholderFirebase = !googleServicesFile.exists() || googleServicesFile.text.contains("oxcode-placeholder")
+
+/**
  * The preferred build flavor of JavaScriptCore (JSC)
  *
  * For example, to use the international variant, you can use:
@@ -58,10 +73,12 @@ android {
             keyPassword 'android'
         }
         release {
-            storeFile file("oxcode-upload-key.keystore")
-            storePassword project.env.get("APP_RELEASE_STORE_PASSWORD")
-            keyAlias "oxcode-keystore"
-            keyPassword project.env.get("APP_RELEASE_KEY_PASSWORD")
+            if (hasReleaseKeystore) {
+                storeFile releaseKeystoreFile
+                storePassword releaseEnv("APP_RELEASE_STORE_PASSWORD")
+                keyAlias(releaseEnv("APP_RELEASE_KEY_ALIAS") ?: "oxcode-keystore")
+                keyPassword(releaseEnv("APP_RELEASE_KEY_PASSWORD") ?: releaseEnv("APP_RELEASE_STORE_PASSWORD"))
+            }
         }
     }
     buildTypes {
@@ -71,7 +88,13 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.release
+            // Falls back to the debug key when no upload keystore is present (eg. CI without signing
+            // secrets) so a release APK can still be built and side-loaded. Play Store uploads need the real key.
+            signingConfig hasReleaseKeystore ? signingConfigs.release : signingConfigs.debug
+            // The Crashlytics mapping upload fails against the placeholder google-services.json.
+            firebaseCrashlytics {
+                mappingFileUploadEnabled = !usingPlaceholderFirebase
+            }
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
             // Ship native debug symbols in the AAB so Play Console can symbolicate native (llama.rn) crashes

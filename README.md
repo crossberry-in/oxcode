@@ -66,6 +66,27 @@ Requirements: Node (see `.nvmrc`), JDK 17, Android SDK + NDK (versions in `andro
   internally; the product display name and bundle id are OxCode).
 - **Brand font**: the UI uses Clash Display (not redistributable). Drop `ClashDisplay-Medium.ttf` into `src/assets/fonts/`.
 
+## Release APK (GitHub Actions)
+
+`.github/workflows/android-release.yml` builds a release APK (arm64-v8a) on GitHub Actions:
+
+- **Every push to a branch** - the APK is attached to the workflow run as an artifact (Actions tab > run > Artifacts).
+- **Push a tag** like `v1.3.2` - the APK is also published to a GitHub Release.
+- **Manual run** (Actions > Android APK > Run workflow) - optionally publishes a pre-release.
+
+Optional repository secrets:
+
+| Secret | Purpose |
+|---|---|
+| `ANDROID_KEYSTORE_BASE64` | `base64 -w0 oxcode-upload-key.keystore` |
+| `ANDROID_KEYSTORE_PASSWORD` | keystore password |
+| `ANDROID_KEY_ALIAS` | key alias (default `oxcode-keystore`) |
+| `ANDROID_KEY_PASSWORD` | key password (defaults to the keystore password) |
+| `GOOGLE_SERVICES_JSON` | your real `google-services.json` contents |
+
+Without the keystore secrets the APK is signed with the debug key - fine for side-loading, but use your own key
+before publishing (Android only lets an app update over an install signed with the same key).
+
 ## Credits & license
 
 OxCode is based on [AnythingLLM Mobile](https://github.com/Mintplex-Labs/anythingllm-mobile) by Mintplex Labs, and
